@@ -14,22 +14,39 @@
 <hr>
 
 <table>
-  <tr>
-    <td width="65%" valign="middle" align="left">
-      <sub>CASE FILE / 001</sub>
-      <h2>THE FOUND DEVICE</h2>
-      <p>
-        One ordinary-looking USB device.<br>
-        One unsuspecting employee.<br>
-        One workstation that may have been compromised.
-      </p>
-      <p>
-        <strong>CASE ID:</strong> CASE-001<br>
-        <strong>CLASSIFICATION:</strong> TRAINING SIMULATION<br>
-        <strong>DOMAIN:</strong> DIGITAL FORENSICS<br>
-        <strong>STATUS:</strong> UNDER INVESTIGATION
-      </p>
-      <hr>
+  <sub>ABOUT THE PROJECT</sub>
+
+<h2>Understanding Digital Forensics Through Investigation</h2>
+
+<p>
+  TRACE is a hands-on digital forensics and incident response training project
+  designed to simulate the investigation of a cybersecurity incident in a
+  controlled environment.
+</p>
+
+<p>
+  Through realistic scenarios and synthetic forensic evidence, participants
+  will explore how security incidents are investigated, how digital artifacts
+  are examined, and how independent findings are correlated to reconstruct events.
+</p>
+
+<p>
+  <strong>OPERATIONAL DESIGNATION:</strong> TRACE / DFIR-001<br>
+  <strong>THREAT CLASSIFICATION:</strong> PHYSICAL-TO-DIGITAL INTRUSION<br>
+  <strong>ATTACK VECTOR:</strong> ROGUE USB DEVICE<br>
+  <strong>TARGET ASSET:</strong> CORPORATE WORKSTATION<br>
+  <strong>INVESTIGATION PRIORITY:</strong> DIGITAL EVIDENCE ACQUISITION
+</p>
+
+<hr>
+
+<sub>INCIDENT OVERVIEW</sub>
+
+<p>
+  An employee connects an unidentified USB device to a company workstation.
+  What follows is a simulated security incident involving unauthorized
+  activity, suspicious file operations, and potential data exposure.
+</p>
       <sub>INCIDENT OVERVIEW</sub>
       <p>
         An employee connects an unidentified USB device to a company workstation.
