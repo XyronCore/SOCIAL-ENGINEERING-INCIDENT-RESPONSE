@@ -1,17 +1,16 @@
-# 🔎 TRACE: Social Engineering Incident Response & Digital Forensics Lab
-DIGITAL FORENSICS & INCIDENT RESPONSE
-Every incident leaves a trace. Follow the evidence.
-
+# 🔎 TRACE
 ### Social Engineering Incident Response & Digital Forensics Lab
 
+<p align="center">
+  <strong>DIGITAL FORENSICS & INCIDENT RESPONSE</strong><br>
+  <em>Every incident leaves a trace. Follow the evidence.</em>
+</p>
+
+<p align="center">
+  <img src="assets/legendary.gif" alt="A spinning USB flash drive" width="180">
+</p>
 
 
-\
-
-
----
-
-\<p align="center">   \<img src="assets/legendary.gif" alt="A spinning USB flash drive" width="180"> \</p>
 
 # THE FOUND DEVICE
 
