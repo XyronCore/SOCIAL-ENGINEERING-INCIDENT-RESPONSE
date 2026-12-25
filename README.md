@@ -1,15 +1,4 @@
- <p align="center">
-  <br>
-  <strong style="font-size: 64px; letter-spacing: 12px;">TRACE<span style="color: #e63946;">.</span></strong>
-  <br><br>
-  <strong>Social Engineering Incident Response & Digital Forensics Lab</strong>
-  <br><br>
-  <sub>DIGITAL FORENSICS · INCIDENT RESPONSE · EVIDENCE ANALYSIS</sub>
-  <br>
-  <em>Every incident leaves a trace. Follow the evidence.</em>
-  <br><br>
-</p>
-
+<p align="center">   <br><br>   <strong style="font-size: 90px; letter-spacing: 18px;">TRACE<span style="color: #e63946;">.</span></strong>   <br><br>   <strong>Social Engineering Incident Response & Digital Forensics Lab</strong>   <br><br>   <sub>DIGITAL FORENSICS · INCIDENT RESPONSE · EVIDENCE ANALYSIS</sub>   <br>   <em>Every incident leaves a trace. Follow the evidence.</em>   <br><br> </p>
 ---
 
 <p align="center">
