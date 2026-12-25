@@ -36,7 +36,7 @@
         <strong>INVESTIGATION PRIORITY:</strong> DIGITAL EVIDENCE ACQUISITION
       </p>
       <hr>
-      <sub>INCIDENT OVERVIEW</sub>
+      <h1>INCIDENT OVERVIEW</h1>
       <p>
         An employee connects an unidentified USB device to a company workstation.
         What follows is a simulated security incident involving unauthorized
@@ -48,9 +48,10 @@
            width="200"
            alt="Spinning USB device">
       <br><br>
+      <br><br>
+      <br><br>
       <strong>THE FOUND DEVICE</strong>
       <br><br>
-      <sub>THE OBJECT AT THE CENTER OF CASE-001</sub>
     </td>
   </tr>
 </table>
