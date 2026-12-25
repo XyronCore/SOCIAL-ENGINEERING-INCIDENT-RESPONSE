@@ -582,7 +582,7 @@ USB\VID_1234&amp;PID_5678&amp;MI_01</code></pre>
       </p>
     </td>
     <td width="28%" align="center" valign="middle">
-      <img src="assets/serial-port.gif"
+      <img src="assets/serial_db9.gif"
            width="100%"
            alt="Serial port connector">
     </td>
@@ -598,8 +598,7 @@ USB\VID_1234&amp;PID_5678&amp;MI_01</code></pre>
       </p>
     </td>
     <td width="28%" align="center" valign="middle">
-
-      <img src="assets/parallel-port.gif"
+      <img src="assets/parallel_printer.gif"
            width="100%"
            alt="Parallel port connector">
     </td>
@@ -615,7 +614,7 @@ USB\VID_1234&amp;PID_5678&amp;MI_01</code></pre>
       </p>
     </td>
     <td width="28%" align="center" valign="middle">
-      <img src="assets/ps2-port.gif"
+      <img src="assets/ps2.gif"
            width="100%"
            alt="PS/2 keyboard and mouse connectors">
     </td>
