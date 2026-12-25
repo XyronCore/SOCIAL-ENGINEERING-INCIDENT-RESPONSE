@@ -1,19 +1,33 @@
-\<p align="center">   \<br>   \<strong style="font-size: 64px; letter-spacing: 12px;">TRACE\<span style="color: #e63946;">.\</span>\</strong>   \<br>\<br>   \<strong>Social Engineering Incident Response & Digital Forensics Lab\</strong>   \<br>\<br>   \<sub>DIGITAL FORENSICS · INCIDENT RESPONSE · EVIDENCE ANALYSIS\</sub>   \<br>   \<em>Every incident leaves a trace. Follow the evidence.\</em>   \<br>\<br> \</p>
+ <p align="center">
+  <br>
+  <strong style="font-size: 64px; letter-spacing: 12px;">TRACE<span style="color: #e63946;">.</span></strong>
+  <br><br>
+  <strong>Social Engineering Incident Response & Digital Forensics Lab</strong>
+  <br><br>
+  <sub>DIGITAL FORENSICS · INCIDENT RESPONSE · EVIDENCE ANALYSIS</sub>
+  <br>
+  <em>Every incident leaves a trace. Follow the evidence.</em>
+  <br><br>
+</p>
 
 ---
 
-\<p align="center">   \<img src="assets/legendary.gif" alt="A spinning USB flash drive" width="180"> \</p>
+<p align="center">
+  <img src="assets/legendary.gif" alt="A spinning USB flash drive" width="180">
+</p>
 
-\<p align="center">   \<strong style="color: #e63946;">CASE-001\</strong>   \<br>   \<strong style="font-size: 30px;">THE FOUND DEVICE\</strong> \</p>
+<p align="center">
+  <strong style="color: #e63946;">CASE-001</strong>
+  <br>
+  <strong style="font-size: 30px;">THE FOUND DEVICE</strong>
+</p>
 
-\<p align="center">
-&#x20; One ordinary-looking USB device. One unsuspecting employee.
-&#x20; One workstation that may have been compromised.
-\</p>
+<p align="center">
+  One ordinary-looking USB device. One unsuspecting employee.
+  One workstation that may have been compromised.
+</p>
 
 ---
-
-
 
 What initially appeared to be an ordinary workplace situation developed into a potential cybersecurity incident.
 
