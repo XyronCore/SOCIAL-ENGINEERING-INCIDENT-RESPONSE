@@ -630,7 +630,7 @@ USB\VID_1234&amp;PID_5678&amp;MI_01</code></pre>
       </p>
     </td>
     <td width="28%" align="center" valign="middle">
-      <img src="assets/usb-type-ab.gif"
+      <img src="assets/usb_a.gif"
            width="100%"
            alt="USB Type-A and Type-B connectors">
     </td>
@@ -646,7 +646,7 @@ USB\VID_1234&amp;PID_5678&amp;MI_01</code></pre>
       </p>
     </td>
     <td width="28%" align="center" valign="middle">
-      <img src="assets/mini-micro-usb.gif"
+      <img src="assets/usb_micro.gif"
            width="100%"
            alt="Mini USB and Micro USB connectors">
     </td>
@@ -662,7 +662,7 @@ USB\VID_1234&amp;PID_5678&amp;MI_01</code></pre>
       </p>
     </td>
     <td width="28%" align="center" valign="middle">
-      <img src="assets/usb-type-c.gif"
+      <img src="assets/usb_c.gif"
            width="100%"
            alt="USB Type-C connector">
     </td>
