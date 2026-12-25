@@ -1,10 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="190" viewBox="0 0 1000 190">
-  <rect width="1000" height="190" fill="none"/>
-  <text x="500" y="140"
+
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420">
+  <defs>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ff5555"/>
+      <stop offset="100%" stop-color="#b5122b"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="420" rx="18" fill="#101216"/>
+
+  <text x="600" y="85"
         text-anchor="middle"
         font-family="Arial, Helvetica, sans-serif"
-        font-size="142"
-        font-weight="800"
-        letter-spacing="22"
-        fill="#242424">TRACE<tspan fill="#e63946">.</tspan></text>
+        font-size="19"
+        font-weight="600"
+        letter-spacing="9"
+        fill="#858b96">DIGITAL FORENSICS PROJECT</text>
+
+  <text x="600" y="245"
+        text-anchor="middle"
+        font-family="Arial, Helvetica, sans-serif"
+        font-size="172"
+        font-weight="900"
+        letter-spacing="18"
+        fill="#f4f4f5">TRACE<tspan fill="url(#accent)">.</tspan></text>
+
+  <rect x="470" y="285" width="260" height="4" rx="2" fill="url(#accent)"/>
+
+  <text x="600" y="345"
+        text-anchor="middle"
+        font-family="Arial, Helvetica, sans-serif"
+        font-size="24"
+        font-weight="700"
+        letter-spacing="1"
+        fill="#e4e4e7">SOCIAL ENGINEERING INCIDENT RESPONSE</text>
+
+  <text x="600" y="380"
+        text-anchor="middle"
+        font-family="Arial, Helvetica, sans-serif"
+        font-size="21"
+        letter-spacing="2"
+        fill="#a1a1aa">&amp; DIGITAL FORENSICS LAB</text>
 </svg>
