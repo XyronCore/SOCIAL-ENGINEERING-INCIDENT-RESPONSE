@@ -1,4 +1,6 @@
-# 🔎 CASE-001: THE FOUND DEVICE
+# 🔎 TRACE
+DIGITAL FORENSICS & INCIDENT RESPONSE
+Every incident leaves a trace. Follow the evidence.
 
 ### Social Engineering Incident Response & Digital Forensics Lab
 
