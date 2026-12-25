@@ -1,14 +1,32 @@
-&#x20;\<p align="center">   \<img src="assets/trace-logo.svg" width="750" alt="TRACE"> \</p>
+<p align="center">
+  <img src="assets/trace-logo.svg" width="750" alt="TRACE">
+</p>
 
-\<p align="center">   \<strong>Social Engineering Incident Response & Digital Forensics Lab\</strong>   \<br>\<br>   \<sub>DIGITAL FORENSICS · INCIDENT RESPONSE · EVIDENCE ANALYSIS\</sub>   \<br>   \<em>Every incident leaves a trace. Follow the evidence.\</em> \</p>
+<p align="center">
+  <strong>Social Engineering Incident Response & Digital Forensics Lab</strong>
+  <br><br>
+  <sub>DIGITAL FORENSICS · INCIDENT RESPONSE · EVIDENCE ANALYSIS</sub>
+  <br>
+  <em>Every incident leaves a trace. Follow the evidence.</em>
+</p>
 
 ---
 
-\<p align="center">   \<img src="assets/legendary.gif" alt="A spinning USB flash drive" width="180"> \</p>
+<p align="center">
+  <img src="assets/legendary.gif" alt="A spinning USB flash drive" width="180">
+</p>
 
-\<p align="center">   \<strong style="color: #e63946;">CASE-001\</strong>   \<br>\<br>   \<strong>THE FOUND DEVICE\</strong> \</p>
+<p align="center">
+  <strong>CASE-001</strong>
+  <br><br>
+  <strong>THE FOUND DEVICE</strong>
+</p>
 
-\<p align="center">   One ordinary-looking USB device. One unsuspecting employee.   \<br>   One workstation that may have been compromised. \</p>
+<p align="center">
+  One ordinary-looking USB device. One unsuspecting employee.
+  <br>
+  One workstation that may have been compromised.
+</p>
 
 ---
 
