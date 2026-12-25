@@ -1,35 +1,14 @@
-# \<p align="center">T R A C E.\</p>
+&#x20;\<p align="center">   \<img src="assets/trace-logo.svg" width="750" alt="TRACE"> \</p>
 
-\<p align="center">   \<strong>Social Engineering Incident Response & Digital Forensics Lab\</strong>   \<br>   \<sub>DIGITAL FORENSICS · INCIDENT RESPONSE · EVIDENCE ANALYSIS\</sub>   \<br>   \<em>Every incident leaves a trace. Follow the evidence.\</em> \</p>
+\<p align="center">   \<strong>Social Engineering Incident Response & Digital Forensics Lab\</strong>   \<br>\<br>   \<sub>DIGITAL FORENSICS · INCIDENT RESPONSE · EVIDENCE ANALYSIS\</sub>   \<br>   \<em>Every incident leaves a trace. Follow the evidence.\</em> \</p>
 
 ---
 
 \<p align="center">   \<img src="assets/legendary.gif" alt="A spinning USB flash drive" width="180"> \</p>
 
-\<p align="center">   \*\*CASE-001\*\*   \<br>   \*\*THE FOUND DEVICE\*\* \</p>
+\<p align="center">   \<strong style="color: #e63946;">CASE-001\</strong>   \<br>\<br>   \<strong>THE FOUND DEVICE\</strong> \</p>
 
-\<p align="center">
-&#x20; One ordinary-looking USB device. One unsuspecting employee.
-&#x20; One workstation that may have been compromised.
-\</p>
-
----
-
-
-
----
-
-What initially appeared to be an ordinary workplace situation developed into a potential cybersecurity incident.
-
-An employee discovered an unidentified USB device near his workstation. After being told that it contained documents needed for an upcoming meeting, he connected it to his computer.
-
-Shortly afterward, suspicious activity began appearing on the workstation.
-
-Files had been accessed and modified. Unfamiliar processes had executed. Unexpected network communications had occurred. System configuration changes suggested that someone may have attempted to maintain access.
-
-The employee reported the incident to IT.
-
-Now, the investigation begins.
+\<p align="center">   One ordinary-looking USB device. One unsuspecting employee.   \<br>   One workstation that may have been compromised. \</p>
 
 ---
 
@@ -223,6 +202,9 @@ Your task is to investigate the workstation, reconstruct the incident, identify 
 ---
 
 \<p align="center">
-&#x20; \<b>CASE-001 — THE FOUND DEVICE\</b>\<br>
+&#x20; \<strong>TRACE.\</strong>
+&#x20; \<br>
+&#x20; \<sub>CASE-001 — THE FOUND DEVICE\</sub>
+&#x20; \<br>
 &#x20; Digital Forensics & Incident Response Training Lab
 \</p>
