@@ -1,4 +1,4 @@
-# 🔎 TRACE
+# 🔎 TRACE: Social Engineering Incident Response & Digital Forensics Lab
 DIGITAL FORENSICS & INCIDENT RESPONSE
 Every incident leaves a trace. Follow the evidence.
 
