@@ -2,16 +2,6 @@
   <img src="assets/trace-logo.svg" width="750" alt="TRACE">
 </p>
 
-<p align="center">
-  <span style="position: relative; left: -499px;">
-    <strong>Social Engineering Incident Response & Digital Forensics Lab</strong>
-    <br><br>
-    <sub>DIGITAL FORENSICS · INCIDENT RESPONSE · EVIDENCE ANALYSIS</sub>
-    <br>
-    <em>Every incident leaves a trace. Follow the evidence.</em>
-  </span>
-</p>
-
 ---
 
 <p align="center">
