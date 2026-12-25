@@ -106,183 +106,521 @@ The investigation must distinguish verified findings from assumptions and establ
 ---
 
 
-## 🎯 PROJECT PURPOSE
+<hr>
 
-This project is designed to teach students how to investigate a simulated cybersecurity incident from the perspective of a digital forensic investigator and incident responder.
+<h2>USB DEVICE FUNDAMENTALS</h2>
 
-Rather than simply presenting a collection of suspicious files and logs, the project provides a complete investigative scenario. Students must examine the available evidence, identify relevant artifacts, correlate findings, reconstruct the incident timeline, and determine what can be established from the evidence.
+<p>
+  Before examining CASE-001, it is important to understand how USB devices
+  communicate with a computer, how Windows identifies them, and how different
+  USB device classes can be distinguished during forensic analysis.
+</p>
 
-The objective is not to guess what happened.
+<h3>1. Understanding USB Devices</h3>
 
-**The objective is to prove what happened using digital evidence.**
+<p>
+  USB (Universal Serial Bus) is a standard used to connect peripherals and
+  other devices to a computer. However, USB does not describe just one type
+  of device. It supports several device classes, each defining how a device
+  communicates with the operating system.
+</p>
 
-### What students will learn
+<p>
+  For example, a USB keyboard and a USB flash drive may use the same physical
+  connector, but Windows interacts with them differently because they serve
+  different functions.
+</p>
 
-- Understand how social engineering can lead to unauthorized access.
-- Identify attack surfaces and attack vectors.
-- Investigate USB device activity and device identification records.
-- Examine process and script execution artifacts.
-- Identify system reconnaissance activity.
-- Investigate file access, copying, modification, and deletion.
-- Examine suspicious network communications.
-- Identify possible persistence mechanisms.
-- Reconstruct an incident timeline using multiple evidence sources.
-- Verify evidence integrity using cryptographic hashes.
-- Distinguish confirmed findings from assumptions and unanswered questions.
-- Produce a structured incident investigation report.
+<h3>1.1 USB HID — Human Interface Device</h3>
 
----
+<p>
+  A Human Interface Device (HID) is a device class designed for peripherals
+  that allow users to interact with a computer or provide human-interface
+  input.
+</p>
 
-## ⚠️ THE INVESTIGATION
+<p><strong>Common examples:</strong></p>
 
-The investigation is designed around several interconnected attack surfaces and potential attack vectors.
+<ul>
+  <li>Keyboards</li>
+  <li>Computer mice</li>
+  <li>Game controllers</li>
+  <li>Barcode scanners</li>
+  <li>Other input devices</li>
+</ul>
 
-| Attack Surface | Investigation Focus |
-|---|---|
-| USB interface | Device identification and connection history |
-| Process execution | Command execution and suspicious processes |
-| Script execution | PowerShell and other execution artifacts |
-| File system | Accessed, copied, modified, and deleted files |
-| Network | DNS queries and outbound communications |
-| Windows Registry | Unauthorized configuration changes |
-| Task Scheduler | Potential persistence mechanisms |
-| Event logging | System activity and possible logging interference |
+<p><strong>How Windows recognizes it</strong></p>
 
-These areas are not independent. The investigator must correlate them to understand the full incident.
+<p>
+  Windows identifies HID devices through their USB descriptors and interface
+  class information. A standard USB HID interface uses the following values:
+</p>
 
-For example, a suspicious file alone does not establish that data was transferred. Network traffic alone does not establish what information was sent. Multiple sources must be examined together.
+<table>
+  <tr>
+    <th>Descriptor Field</th>
+    <th>Value</th>
+    <th>Meaning</th>
+  </tr>
+  <tr>
+    <td>Class Code</td>
+    <td><code>0x03</code></td>
+    <td>Human Interface Device</td>
+  </tr>
+  <tr>
+    <td>Subclass</td>
+    <td><code>0x00</code></td>
+    <td>No subclass specified</td>
+  </tr>
+  <tr>
+    <td>Protocol</td>
+    <td><code>0x01</code></td>
+    <td>Keyboard</td>
+  </tr>
+  <tr>
+    <td>Protocol</td>
+    <td><code>0x02</code></td>
+    <td>Mouse</td>
+  </tr>
+</table>
 
----
+<p>
+  These values describe the interface, not necessarily the entire physical
+  device.
+</p>
 
-## 🧪 THE INVESTIGATION PROCESS
+<p><strong>Security implications</strong></p>
 
-Students will follow a structured investigation workflow:
+<p>
+  A device presenting itself as a keyboard can send keystrokes to a computer.
+  This creates the possibility of keyboard injection, where a malicious device
+  simulates user input to interact with the operating system.
+</p>
 
-1. **Incident Intake** — Understand the reported incident and establish the investigation scope.
-2. **Evidence Preservation** — Identify, document, and verify the integrity of available evidence.
-3. **USB Device Examination** — Investigate the unidentified device and its connection history.
-4. **Execution Analysis** — Examine evidence of suspicious processes and script execution.
-5. **System Reconnaissance** — Identify commands and artifacts indicating system discovery.
-6. **File System Examination** — Investigate file access, copying, staging, and modification.
-7. **Deleted File Investigation** — Examine available evidence of deleted content.
-8. **Network Investigation** — Correlate workstation activity with captured network traffic and server records.
-9. **Persistence Analysis** — Investigate scheduled tasks and Registry modifications.
-10. **Timeline Reconstruction** — Build a chronological account of the incident.
-11. **Final Assessment** — Determine the impact, document findings, and identify unresolved questions.
+<p>
+  This is relevant to CASE-001 because the unidentified USB device may expose
+  a keyboard-like interface.
+</p>
 
----
+<h3>1.2 USB Mass Storage</h3>
 
-## 🧰 TOOLS & DIGITAL EVIDENCE
+<p>
+  USB Mass Storage is a device class used to provide access to storage media,
+  allowing a computer to read and potentially write files.
+</p>
 
-The project will introduce commonly used forensic and analysis tools, including:
+<p><strong>Common examples:</strong></p>
 
-| Tool | Purpose |
-|---|---|
-| **FTK Imager** | Forensic acquisition and evidence verification |
-| **Autopsy** | File system examination and forensic artifact analysis |
-| **Wireshark** | Network traffic investigation |
-| **Windows Event Viewer** | Windows event log examination |
-| **Registry Explorer** | Windows Registry analysis |
-| **Eric Zimmerman's Tools** | Examination of Windows forensic artifacts |
-| **SHA-256 utilities** | Evidence integrity verification |
+<ul>
+  <li>USB flash drives</li>
+  <li>External USB hard drives</li>
+  <li>USB-connected SSDs</li>
+  <li>Memory card readers</li>
+</ul>
 
-### Evidence you will examine
+<p><strong>How Windows recognizes it</strong></p>
 
-The case will contain realistic, synthetically generated forensic evidence, including:
+<p>
+  A typical USB Mass Storage interface uses the following descriptor values:
+</p>
 
-| Evidence Type | File Format / Examples |
-|---|---|
-| Forensic disk image | `.E01` |
-| Windows event logs | `.evtx` |
-| Network capture | `.pcapng` |
-| Windows Registry | SYSTEM, SOFTWARE, NTUSER.DAT |
-| USB device records | Device installation and connection records |
-| File system artifacts | MFT, USN Journal, LNK files, and related artifacts |
-| Execution artifacts | Prefetch, Amcache, and other execution records |
-| Supporting evidence | Documents, known-good backups, and investigation notes |
-| Integrity records | Evidence manifests and SHA-256 hashes |
+<table>
+  <tr>
+    <th>Descriptor Field</th>
+    <th>Value</th>
+    <th>Meaning</th>
+  </tr>
+  <tr>
+    <td>Class Code</td>
+    <td><code>0x08</code></td>
+    <td>Mass Storage</td>
+  </tr>
+  <tr>
+    <td>Subclass</td>
+    <td><code>0x06</code></td>
+    <td>SCSI Transparent Command Set</td>
+  </tr>
+  <tr>
+    <td>Protocol</td>
+    <td><code>0x50</code></td>
+    <td>Bulk-Only Transport</td>
+  </tr>
+</table>
 
-Every evidence item will have a documented purpose and will contribute to one or more investigative questions.
+<p>
+  Once recognized and successfully initialized, Windows can expose the storage
+  device through its storage subsystem. A supported partition and filesystem
+  may then become accessible through File Explorer.
+</p>
 
----
+<p><strong>Security implications</strong></p>
 
-## 📝 INCIDENT ESCALATION REPORT
+<p>
+  Removable storage can introduce files into a workstation. These files might
+  be legitimate documents, scripts, executables, or malicious content disguised
+  as ordinary business material.
+</p>
 
-An investigation does not end when suspicious activity is discovered.
+<p>
+  Unlike HID, which provides an input interface, Mass Storage provides access
+  to stored data.
+</p>
 
-Findings must be documented clearly so they can be communicated to the appropriate higher-level department.
+<h3>1.3 HID vs. Mass Storage</h3>
 
-As part of this project, students will also use a dedicated **Incident Escalation Report** page.
+<table>
+  <tr>
+    <th>Characteristic</th>
+    <th>HID</th>
+    <th>Mass Storage</th>
+  </tr>
+  <tr>
+    <td>Primary Purpose</td>
+    <td>User input</td>
+    <td>Data storage</td>
+  </tr>
+  <tr>
+    <td>Examples</td>
+    <td>Keyboard, mouse</td>
+    <td>Flash drive, external disk</td>
+  </tr>
+  <tr>
+    <td>USB Class Code</td>
+    <td><code>0x03</code></td>
+    <td><code>0x08</code></td>
+  </tr>
+  <tr>
+    <td>Windows Interaction</td>
+    <td>Input subsystem</td>
+    <td>Storage subsystem</td>
+  </tr>
+  <tr>
+    <td>Main Security Concern</td>
+    <td>Unauthorized input</td>
+    <td>Malicious files or data transfer</td>
+  </tr>
+</table>
 
-The page will provide structured fields for recording:
+<h3>1.4 Composite USB Devices</h3>
 
-- Incident identification and classification
-- Executive summary
-- Initial incident description
-- Affected systems and users
-- Investigation methodology
-- Evidence collected and examined
-- Confirmed findings
-- Indicators of compromise
-- Timeline of events
-- Potential impact and data exposure
-- Unanswered questions and limitations
-- Recommended containment and remediation actions
-- Investigator details and escalation notes
+<p>
+  A composite USB device is a single physical device that exposes multiple
+  USB interfaces through one connection.
+</p>
 
-The report will be designed as a static HTML form for training purposes. It will demonstrate how an analyst organizes and communicates findings to a higher department. It will not submit information to a real reporting system.
+<p>
+  For example, one device may expose:
+</p>
 
----
+<ul>
+  <li>A HID interface that behaves like a keyboard.</li>
+  <li>A Mass Storage interface that provides access to files.</li>
+</ul>
 
-## 🗂️ PROJECT STRUCTURE
+<p>
+  Windows can enumerate these interfaces separately, even though they belong
+  to the same physical USB device.
+</p>
 
-The repository will be organized into dedicated sections:
+<p><strong>Relevance to CASE-001</strong></p>
 
-| Section | Purpose |
-|---|---|
-| **Case Overview** | Incident background and scenario |
-| **Attack Chain** | Understanding the suspected attack path |
-| **Investigation Methodology** | Step-by-step investigative workflow |
-| **Evidence Catalog** | Description of available forensic evidence |
-| **Investigation Guide** | Detailed examination stages |
-| **Analyst Worksheets** | Spaces for recording observations |
-| **Escalation Report** | Structured incident reporting |
-| **Instructor Materials** | Expected findings and validation information |
-
----
-
-## ⚖️ IMPORTANT PROJECT NOTES
-
-This is an educational forensic simulation.
-
-- All organizations, employees, devices, and incidents are fictional.
-- All evidence will be generated in a controlled laboratory environment.
-- No real company information or personal data will be used.
-- Network communications will be simulated using controlled local services.
-- The project is intended for defensive investigation, forensic education, and incident response training.
-
-The evidence is designed to support a realistic investigation, but students must evaluate its reliability and limitations rather than automatically accepting the scenario's initial assumptions.
-
----
-
-# 🔍 YOUR OBJECTIVE
-
-You have received the evidence package for CASE-001.
-
-Your task is to investigate the workstation, reconstruct the incident, identify what happened, determine what information may have been affected, and prepare a professional report for escalation.
-
-**Do not assume. Do not speculate. Follow the evidence.**
-
----
+<p>
+  The device under investigation is suspected of being a composite USB device.
+  Investigators must determine whether the connected hardware exposed multiple
+  interfaces rather than assuming that every device entry in Windows represents
+  a separate physical USB device.
+</p>
 
 <hr>
 
-<p align="center">
-  <strong>TRACE.</strong>
-  <br>
-  <sub>CASE-001 — THE FOUND DEVICE</sub>
-  <br>
-  Digital Forensics & Incident Response Training Lab
-  <br><br>
-  <sub>EVERY INCIDENT LEAVES A TRACE.</sub>
+<h2>USB DEVICE IDENTIFICATION</h2>
+
+<p>
+  When examining a USB device, investigators need to establish what the device
+  is, how Windows identified it, and which interfaces it exposed. Several
+  identifiers help with this process.
 </p>
+
+<h3>2.1 Vendor ID (VID) and Product ID (PID)</h3>
+
+<p>
+  USB devices commonly identify their manufacturer and product using two
+  hexadecimal identifiers.
+</p>
+
+<table>
+  <tr>
+    <th>Identifier</th>
+    <th>Meaning</th>
+  </tr>
+  <tr>
+    <td>VID</td>
+    <td>Vendor ID — identifies the registered USB vendor.</td>
+  </tr>
+  <tr>
+    <td>PID</td>
+    <td>Product ID — identifies a product assigned by that vendor.</td>
+  </tr>
+</table>
+
+<p><strong>Example:</strong></p>
+
+<pre><code>USB\VID_1234&amp;PID_5678</code></pre>
+
+<ul>
+  <li><code>VID_1234</code> — Vendor identifier.</li>
+  <li><code>PID_5678</code> — Product identifier.</li>
+</ul>
+
+<p>
+  These example values are illustrative and do not identify the actual
+  CASE-001 device.
+</p>
+
+<p>
+  VID and PID help identify a device, but they do not prove that the device is
+  genuine. Programmable USB hardware can present misleading identification
+  information.
+</p>
+
+<h3>2.2 Interface Identifiers (MI)</h3>
+
+<p>
+  Composite devices can expose multiple interfaces. Windows may identify
+  individual interfaces using an interface number such as:
+</p>
+
+<pre><code>USB\VID_1234&amp;PID_5678&amp;MI_00
+USB\VID_1234&amp;PID_5678&amp;MI_01</code></pre>
+
+<p>
+  <code>MI</code> means Multiple Interface.
+</p>
+
+<ul>
+  <li><code>MI_00</code> — One interface.</li>
+  <li><code>MI_01</code> — Another interface.</li>
+</ul>
+
+<p>
+  The numbers identify interfaces, not their function. Investigators must
+  examine the USB descriptors to determine whether an interface is HID,
+  Mass Storage, or another device class.
+</p>
+
+<h3>2.3 Device Instance Paths</h3>
+
+<p>
+  Windows assigns device instance paths to distinguish individual device
+  instances.
+</p>
+
+<p><strong>Example:</strong></p>
+
+<pre><code>USB\VID_1234&amp;PID_5678\ABCDEF123456</code></pre>
+
+<p>This identifier can contain:</p>
+
+<ul>
+  <li>The device enumerator.</li>
+  <li>Vendor and product identifiers.</li>
+  <li>An instance-specific identifier.</li>
+</ul>
+
+<p>
+  Forensic investigators can use instance paths to correlate device entries
+  across Windows artifacts.
+</p>
+
+<h3>2.4 USB Descriptors</h3>
+
+<p>
+  USB descriptors provide technical information about a device and its
+  interfaces.
+</p>
+
+<table>
+  <tr>
+    <th>Descriptor</th>
+    <th>Information Provided</th>
+  </tr>
+  <tr>
+    <td>Device Descriptor</td>
+    <td>Vendor ID, Product ID, USB version and device-level information.</td>
+  </tr>
+  <tr>
+    <td>Configuration Descriptor</td>
+    <td>Available configurations and their interfaces.</td>
+  </tr>
+  <tr>
+    <td>Interface Descriptor</td>
+    <td>Interface class, subclass and protocol.</td>
+  </tr>
+  <tr>
+    <td>Endpoint Descriptor</td>
+    <td>Communication endpoints and transfer characteristics.</td>
+  </tr>
+  <tr>
+    <td>String Descriptor</td>
+    <td>Optional manufacturer, product and serial-number strings.</td>
+  </tr>
+</table>
+
+<p>
+  The Interface Descriptor is particularly important when distinguishing HID
+  from Mass Storage.
+</p>
+
+<hr>
+
+<h2>WINDOWS USB RECOGNITION &amp; FORENSIC ARTIFACTS</h2>
+
+<p>
+  Windows maintains device information in several locations. These sources
+  can help investigators identify connected devices, examine their properties,
+  and reconstruct aspects of device installation and recognition.
+</p>
+
+<h3>3.1 Device Manager</h3>
+
+<p>
+  Device Manager provides a graphical overview of recognized hardware. It can
+  be used to inspect device categories, hardware IDs, device status, and
+  driver information.
+</p>
+
+<p>Investigators can use it to:</p>
+
+<ul>
+  <li>Identify devices under Human Interface Devices.</li>
+  <li>Identify storage devices under Disk drives.</li>
+  <li>Inspect hardware IDs and device properties.</li>
+  <li>Examine device status and driver information.</li>
+</ul>
+
+<h3>3.2 USB Device Tree Viewer</h3>
+
+<p>
+  USB Device Tree Viewer (USBTreeView) is a utility that displays the USB
+  topology and detailed information about connected USB devices.
+</p>
+
+<p>It can help identify:</p>
+
+<ul>
+  <li>Vendor ID and Product ID.</li>
+  <li>Device and interface descriptors.</li>
+  <li>Interface class, subclass and protocol.</li>
+  <li>USB configurations and endpoints.</li>
+  <li>How devices are connected through USB hubs and ports.</li>
+</ul>
+
+<h3>3.3 Windows Registry</h3>
+
+<p>
+  Windows stores information about enumerated USB devices and their
+  installation in the Registry.
+</p>
+
+<p><strong>Important Registry locations:</strong></p>
+
+<pre><code>HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\USB</code></pre>
+
+<p>
+  Contains information about enumerated USB devices.
+</p>
+
+<pre><code>HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Enum\USBSTOR</code></pre>
+
+<p>
+  Contains information about enumerated USB storage devices.
+</p>
+
+<pre><code>HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\DeviceClasses</code></pre>
+
+<p>
+  Contains device interface registration information.
+</p>
+
+<p>
+  Registry artifacts must be interpreted in context. A registry entry alone
+  does not prove that a device was actively used at a particular time.
+</p>
+
+<h3>3.4 SetupAPI Device Installation Log</h3>
+
+<p>
+  Windows maintains a device installation log that can provide useful
+  information about hardware installation and recognition.
+</p>
+
+<p><strong>Location:</strong></p>
+
+<pre><code>C:\Windows\INF\setupapi.dev.log</code></pre>
+
+<p>
+  This log records information about Windows device installation operations.
+  It can help establish when Windows processed a device installation and
+  what device information was recorded.
+</p>
+
+<h3>3.5 PowerShell</h3>
+
+<p>
+  PowerShell provides built-in commands that can query Plug and Play devices
+  and retrieve information about hardware recognized by Windows.
+</p>
+
+<p><strong>Example:</strong></p>
+
+<pre><code>Get-PnpDevice</code></pre>
+
+<p>
+  This command lists Plug and Play devices recognized by Windows. Additional
+  properties can be retrieved to investigate specific devices.
+</p>
+
+<hr>
+
+<h2>USB SECURITY IMPLICATIONS</h2>
+
+<p>
+  Understanding USB device classes is important because different interfaces
+  introduce different security risks.
+</p>
+
+<table>
+  <tr>
+    <th>Technique</th>
+    <th>Description</th>
+  </tr>
+  <tr>
+    <td>Keyboard Injection</td>
+    <td>A device presents itself as a keyboard and sends unauthorized input.</td>
+  </tr>
+  <tr>
+    <td>Malicious Removable Media</td>
+    <td>Storage devices introduce malicious or deceptive files.</td>
+  </tr>
+  <tr>
+    <td>Device Impersonation</td>
+    <td>Hardware presents misleading identity information.</td>
+  </tr>
+  <tr>
+    <td>Composite Device Abuse</td>
+    <td>Multiple interfaces are exposed through one physical device.</td>
+  </tr>
+  <tr>
+    <td>BadUSB</td>
+    <td>Malicious or modified USB firmware causes a device to behave in an unexpected way.</td>
+  </tr>
+</table>
+
+<p>
+  These techniques are relevant to CASE-001 because the presence of a USB
+  device does not automatically explain what it did. Investigators must
+  correlate its hardware identity, interface descriptors, Windows artifacts,
+  and subsequent system activity.
+</p>
+
+<hr>
