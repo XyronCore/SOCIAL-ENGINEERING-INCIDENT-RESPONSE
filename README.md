@@ -40,9 +40,9 @@
     <td width="35%" align="center" valign="middle">
       <img src="assets/legendary.gif" width="200" alt="Spinning USB device">
       <br><br>
+      <br><br>
       <strong>THE FOUND DEVICE</strong>
       <br><br>
-      <sub>THE OBJECT AT THE CENTER OF CASE-001</sub>
     </td>
   </tr>
 </table>
