@@ -1,24 +1,55 @@
-<p align="center">
-  <img src="assets/trace-logo.svg" width="750" alt="TRACE">
-</p>
+<table>
+  <tr>
+    <td width="65%" valign="middle">
 
----
+      <sub>CASE FILE / 001</sub>
 
-<p align="center">
-  <img src="assets/legendary.gif" alt="A spinning USB flash drive" width="180">
-</p>
+      <h2>THE FOUND DEVICE</h2>
 
-<p align="center">
-  <strong>CASE-001</strong>
-  <br><br>
-  <strong>THE FOUND DEVICE</strong>
-</p>
+      <p>
+        One ordinary-looking USB device.
+        One unsuspecting employee.
+        One workstation that may have been compromised.
+      </p>
 
-<p align="center">
-  One ordinary-looking USB device. One unsuspecting employee.
-  <br>
-  One workstation that may have been compromised.
-</p>
+      <br>
+
+      <p>
+        <strong>CASE ID:</strong> CASE-001<br>
+        <strong>CLASSIFICATION:</strong> TRAINING SIMULATION<br>
+        <strong>DOMAIN:</strong> DIGITAL FORENSICS<br>
+        <strong>STATUS:</strong> UNDER INVESTIGATION
+      </p>
+
+      <br>
+
+      <sub>INCIDENT OVERVIEW</sub>
+
+      <p>
+        An employee connects an unidentified USB device to a company workstation.
+        What follows is a simulated security incident involving unauthorized
+        activity, suspicious file operations, and potential data exposure.
+      </p>
+
+    </td>
+
+    <td width="35%" align="center" valign="middle">
+
+      <img src="assets/legendary.gif"
+           width="200"
+           alt="Spinning USB device">
+
+      <br><br>
+
+      <strong>THE FOUND DEVICE</strong>
+
+      <br>
+
+      <sub>THE OBJECT AT THE CENTER OF CASE-001</sub>
+
+    </td>
+  </tr>
+</table>
 
 ---
 
