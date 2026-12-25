@@ -11,7 +11,7 @@ Every incident leaves a trace. Follow the evidence.
 
 ---
 
-\<p align="center">   \<img src="assets/usb-spinning.gif" alt="A spinning USB flash drive" width="180"> \</p>
+\<p align="center">   \<img src="assets/legendary.gif" alt="A spinning USB flash drive" width="180"> \</p>
 
 # THE FOUND DEVICE
 
