@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <span style="position: relative; left: -20px;">
+  <span style="position: relative; left: -80px;">
     <strong>Social Engineering Incident Response & Digital Forensics Lab</strong>
     <br><br>
     <sub>DIGITAL FORENSICS · INCIDENT RESPONSE · EVIDENCE ANALYSIS</sub>
