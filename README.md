@@ -450,8 +450,7 @@ The investigation must distinguish verified findings from assumptions and establ
       </p>
     </td>
     <td width="42%" align="center" valign="middle">
-      <!-- IMAGE PLACEHOLDER: Hardware ID example from Windows Device Manager -->
-      <img src="assets/usb-hardware-id.png"
+      <img src="assets/PID.png"
            width="100%"
            alt="Example of USB hardware IDs in Windows Device Manager">
       <sub>EXAMPLE: WINDOWS HARDWARE IDENTIFICATION</sub>
@@ -479,8 +478,7 @@ USB\VID_1234&amp;PID_5678&amp;MI_01</code></pre>
       </p>
     </td>
     <td width="42%" align="center" valign="middle">
-      <!-- IMAGE PLACEHOLDER: Composite USB device showing multiple interfaces -->
-      <img src="assets/usb-composite-interfaces.png"
+      <img src="assets/MI.png"
            width="100%"
            alt="Example of multiple interfaces belonging to a composite USB device">
       <sub>EXAMPLE: COMPOSITE DEVICE INTERFACES</sub>
