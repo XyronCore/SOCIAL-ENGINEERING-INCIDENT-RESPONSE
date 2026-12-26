@@ -766,7 +766,7 @@ USB\VID_1234&amp;PID_5678&amp;MI_01</code></pre>
     </td>
     <td width="38%" align="center" valign="middle">
       <!-- IMAGE PLACEHOLDER: USB Rubber Ducky GIF -->
-      <img src="assets/rubber_ducky.png"
+      <img src="assets/rubber_ducky.PNG"
            width="100%"
            alt="USB Rubber Ducky device">
       <sub>USB RUBBER DUCKY</sub>
