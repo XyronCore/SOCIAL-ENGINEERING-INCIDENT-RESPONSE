@@ -450,7 +450,7 @@ The investigation must distinguish verified findings from assumptions and establ
       </p>
     </td>
     <td width="42%" align="center" valign="middle">
-      <img src="assets/MI.PNG"
+      <img src="assets/PID.PNG"
            width="100%"
            alt="Example of USB hardware IDs in Windows Device Manager">
       <sub>EXAMPLE: WINDOWS HARDWARE IDENTIFICATION</sub>
@@ -461,27 +461,30 @@ The investigation must distinguish verified findings from assumptions and establ
 <table>
   <tr>
     <td width="58%" valign="top">
-      <h4>Interface Identifiers (MI)</h4>
+      <h4>HID Device Identification</h4>
       <p>
-        Composite devices can expose multiple interfaces. Windows may identify
-        individual interfaces using an interface number.
-      </p>
-      <pre><code>USB\VID_1234&amp;PID_5678&amp;MI_00
-USB\VID_1234&amp;PID_5678&amp;MI_01</code></pre>
-      <p>
-        <code>MI</code> means Multiple Interface. The numbers identify
-        individual interfaces, not their function.
+        Human Interface Devices (HID) include keyboards, mice, and other
+        peripherals that communicate user input to the operating system.
       </p>
       <p>
-        Investigators must examine the USB descriptors to determine whether
-        an interface is HID, Mass Storage, or another device class.
+        USB HID interfaces are identified by their interface class code:
+      </p>
+      <pre><code>bInterfaceClass: 0x03</code></pre>
+      <ul>
+        <li><code>0x03</code> — HID interface class.</li>
+        <li><code>VID</code> — Vendor identifier.</li>
+        <li><code>PID</code> — Product identifier.</li>
+      </ul>
+      <p>
+        Investigators can examine USB descriptors and device properties
+        to determine whether a connected device exposes HID functionality.
       </p>
     </td>
     <td width="42%" align="center" valign="middle">
-      <img src="assets/"
+      <img src="assets/MI.PNG"
            width="100%"
-           alt="Example of multiple interfaces belonging to a composite USB device">
-      <sub>EXAMPLE: COMPOSITE DEVICE INTERFACES</sub>
+           alt="Example of a USB HID keyboard hardware identification">
+      <sub>EXAMPLE: USB HID DEVICE IDENTIFICATION</sub>
     </td>
   </tr>
 </table>
