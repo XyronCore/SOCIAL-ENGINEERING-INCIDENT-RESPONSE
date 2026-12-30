@@ -1,4 +1,4 @@
-p align="center">
+<p align="center">
   <img src="assets/trace-logo.svg" width="750" alt="TRACE">
 </p>
 
