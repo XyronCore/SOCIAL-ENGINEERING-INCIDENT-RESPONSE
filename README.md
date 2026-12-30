@@ -307,8 +307,7 @@
         complex controller architecture.
       </p>
       <p>
-        The device's firmware determines how it responds to USB requests
-        and what information it presents to the host.
+        The device's firmware acts as the peripheral's low-level logic layer, determining how it responds to standard USB control transfers, handles enumeration requests, and exposes descriptors—such as Vendor ID (VID), Product ID (PID), device class, configuration, and interface strings—that the host uses to pick a driver. Because many controllers store this code in mask ROM, external flash, or rewritable SRAM/EEPROM (sometimes loaded dynamically by the host after plug-in), firmware bugs or undocumented update paths can alter behavior before any OS-level security tool sees the device. On programmable or poorly locked-down hardware, modified firmware can also spoof trusted classes, lie about power or endpoint capabilities, or maintain persistence across OS reinstalls and drive wipes.
       </p>
     </td>
     <td width="40%" align="center" valign="middle">
@@ -331,7 +330,6 @@
   The operating system identifies the functionality a device presents through
   its USB interface, not necessarily what the device physically looks like.
 </p>
-
 <h4>3.2 Host Controller vs. Device Controller</h4>
 
 <p><strong>USB Host Controller</strong></p>
