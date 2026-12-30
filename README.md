@@ -63,6 +63,8 @@
 <h3>1. What Is USB?</h3>
 
 <p>
+  Before We Dig Into the Investigation Part We need to understand Exactly What USB is &amp; The Attack Surface And Finally
+  The Attack tool used in the Example
   USB stands for <strong>Universal Serial Bus</strong>. It is an industry-standard
   communication interface developed to provide a common way for computers and
   electronic devices to exchange data and receive power.
