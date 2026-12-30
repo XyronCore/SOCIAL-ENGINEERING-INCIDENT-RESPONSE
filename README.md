@@ -1,4 +1,4 @@
-<p align="center">
+p align="center">
   <img src="assets/trace-logo.svg" width="750" alt="TRACE">
 </p>
 
@@ -58,340 +58,152 @@
 
 <hr>
 
-
-## 📁 CASE INFORMATION
-
-### CASE-001 — THE FOUND DEVICE
-
-| Case Attribute | Information |
-|---|---|
-| **CASE REFERENCE** | CASE-001 |
-| **CASE TITLE** | THE FOUND DEVICE |
-| **ORGANIZATION** | Northbridge Business Solutions |
-| **INCIDENT TYPE** | Suspected Physical-to-Digital Intrusion |
-| **INITIAL ACCESS VECTOR** | Unidentified USB Device |
-| **SUSPECTED DEVICE TYPE** | Composite USB (HID + Mass Storage) |
-| **AFFECTED ASSET** | Employee Workstation |
-| **INVOLVED PERSONNEL** | Daniel Reed — Administrative Department |
-| **INVESTIGATION SCOPE** | Endpoint and Network Forensics |
-| **CASE STATUS** | Under Investigation |
-| **CASE ENVIRONMENT** | Controlled Forensic Simulation |
-
-### INCIDENT BACKGROUND
-
-Northbridge Business Solutions is a medium-sized business consulting company. The incident involves an employee workstation assigned to Daniel Reed, an employee in the administrative department.
-
-The incident was reported after Daniel connected an unidentified USB device to his workstation. He had been informed that the device contained business-related documents required for an upcoming meeting.
-
-Following the connection, unusual system activity was identified, prompting the IT department to isolate the workstation and initiate an investigation.
-
-### INCIDENT OVERVIEW
-
-An employee connects an unidentified USB device to a company workstation. What follows is a simulated security incident involving unauthorized activity, suspicious file operations, and potential data exposure.
-
-### INVESTIGATIVE OBJECTIVES
-
-The investigation aims to establish:
-
-- How the unidentified USB device interacted with the workstation.
-- Whether unauthorized commands or processes were executed.
-- What system information and files were accessed.
-- Whether information was staged or transferred externally.
-- Whether files or system configurations were modified.
-- Whether persistence mechanisms were introduced.
-- What impact the incident had on the affected workstation.
-
-The investigation must distinguish verified findings from assumptions and establish conclusions through corroborating digital evidence.
-
----
-
-
-
-<hr>
-
-<h2>USB TECHNOLOGY &amp; THE EVOLUTION OF USB SECURITY</h2>
-
-<h3>1. What Is USB?</h3>
-
+<h2>THE ATTACK SURFACE: WHEN A USB DEVICE IS MORE THAN STORAGE</h2>
 <p>
-  USB stands for <strong>Universal Serial Bus</strong>. It is an industry-standard
-  communication interface developed to provide a common way for computers and
-  electronic devices to exchange data and receive power.
+  The attack surface begins when an unfamiliar device is physically connected
+  to a workstation. The risk is not limited to files stored on the device:
+  the computer must first communicate with the device, identify its interfaces,
+  and initialize the appropriate drivers.
 </p>
-
 <p>
-  Before USB became widespread, computers relied on several different
-  interfaces for connecting peripherals, including serial ports, parallel
-  ports, and PS/2 connectors. Each had its own requirements, limitations,
-  and compatibility considerations.
+  A USB device can expose one or more functions. Depending on its hardware
+  and firmware, it may behave as a keyboard, storage device, network adapter,
+  or a composite device that exposes several functions at once.
 </p>
-
 <p>
-  USB was designed to simplify this environment by introducing a standardized,
-  hot-pluggable connection that could support many different types of
-  peripherals through a common communication architecture.
+  In this project, the simulated attack uses a programmable USB device with
+  HID functionality. The device is designed to demonstrate how a connection
+  that appears ordinary can introduce unexpected input and trigger activity
+  on a workstation.
 </p>
-
+<h3>1. USB, HID, Mass Storage, and Network Interfaces</h3>
 <p>
-  Over time, USB evolved from a relatively simple peripheral connection into
-  a highly versatile interface used by keyboards, storage devices, network
-  adapters, cameras, smartphones, and programmable hardware.
+  USB stands for <strong>Universal Serial Bus</strong>. It is a communication
+  standard that allows a computer, acting as the host, to communicate with
+  connected peripherals. USB does not describe one specific type of device.
+  The device class and its interfaces describe the functions it offers.
 </p>
-
-<p>
-  However, <strong>USB is a communication standard, not a device type.</strong>
-  It defines how a host and connected devices communicate. The actual
-  functionality of a device depends on its hardware, firmware, descriptors,
-  and supported USB device classes.
-</p>
-
-<hr>
-
-<h3>2. Understanding USB, HID, and Mass Storage</h3>
-
-<p>
-  These terms are related, but they describe different things.
-</p>
-
-<ul>
-  <li><strong>USB:</strong> The communication standard and protocol used between a host and connected devices.</li>
-  <li><strong>HID (Human Interface Device):</strong> A USB device class commonly used for keyboards, mice, and other input peripherals.</li>
-  <li><strong>Mass Storage:</strong> A USB device class that allows a computer to communicate with storage media, such as flash drives and external disks.</li>
-</ul>
-
-<p>
-  A keyboard and a flash drive can use the same USB connector and
-  communication standard while presenting completely different functionality
-  to the operating system.
-</p>
-
-<h4>2.1 HID — Human Interface Device</h4>
-
-<p>
-  HID is a device class designed to provide human-interface input to a computer.
-</p>
-
-<p><strong>Common examples:</strong></p>
-
-<ul>
-  <li>Keyboards</li>
-  <li>Mice</li>
-  <li>Game controllers</li>
-  <li>Barcode scanners</li>
-</ul>
-
-<p><strong>How Windows recognizes it</strong></p>
-
-<p>
-  A standard USB HID interface identifies itself using class code
-  <code>0x03</code>. Its subclass and protocol fields can provide additional
-  information about its capabilities. For example, the boot protocol values
-  commonly identify keyboard and mouse interfaces.
-</p>
-
-<p>
-  When Windows recognizes a HID interface, it loads the appropriate HID
-  drivers and exposes its input functionality to the operating system.
-</p>
-
-<p><strong>Security implications</strong></p>
-
-<p>
-  A programmable device can present itself as a keyboard and send input to
-  the computer, even if its physical appearance suggests something entirely
-  different.
-</p>
-
-<h4>2.2 Mass Storage</h4>
-
-<p>
-  USB Mass Storage is a device class used to provide access to storage media.
-</p>
-
-<p><strong>Common examples:</strong></p>
-
-<ul>
-  <li>USB flash drives</li>
-  <li>External hard drives</li>
-  <li>USB-connected SSDs</li>
-  <li>Memory card readers</li>
-</ul>
-
-<p>
-  A typical USB Mass Storage interface uses class code <code>0x08</code>.
-  Its subclass and protocol fields describe the storage command set and
-  transport mechanism.
-</p>
-
 <table>
   <tr>
-    <th>Descriptor Field</th>
-    <th>Example Value</th>
-    <th>Meaning</th>
+    <th>Term</th>
+    <th>What it describes</th>
+    <th>Common example</th>
   </tr>
   <tr>
-    <td>Class</td>
-    <td><code>0x08</code></td>
-    <td>Mass Storage</td>
+    <td><strong>USB</strong></td>
+    <td>The connection and communication standard.</td>
+    <td>USB-connected peripheral</td>
   </tr>
   <tr>
-    <td>Subclass</td>
-    <td><code>0x06</code></td>
-    <td>SCSI Transparent Command Set</td>
+    <td><strong>HID</strong></td>
+    <td>A device class for human input and control.</td>
+    <td>Keyboard or mouse</td>
   </tr>
   <tr>
-    <td>Protocol</td>
-    <td><code>0x50</code></td>
-    <td>Bulk-Only Transport</td>
+    <td><strong>Mass Storage</strong></td>
+    <td>A device class that provides access to storage media.</td>
+    <td>Flash drive or external disk</td>
+  </tr>
+  <tr>
+    <td><strong>USB Network Interface</strong></td>
+    <td>A network function exposed over USB.</td>
+    <td>USB Ethernet adapter or tethering interface</td>
   </tr>
 </table>
-
+<h4>HID — Human Interface Device</h4>
 <p>
-  Windows recognizes the storage interface, loads the appropriate storage
-  drivers, communicates with the device, and discovers its available storage
-  media.
+  HID is commonly used by keyboards, mice, game controllers, barcode scanners,
+  and other input peripherals. A standard USB HID interface uses interface
+  class code <code>0x03</code>. A device presenting this interface can send
+  input reports to the host, much like a conventional keyboard or mouse.
 </p>
-
+<h4>Mass Storage</h4>
 <p>
-  If a usable disk, partition, and supported filesystem are found, Windows
-  can mount the volume and assign it a drive letter.
+  USB Mass Storage provides access to storage media such as flash drives,
+  external hard disks, and card readers. A common Mass Storage interface uses
+  class code <code>0x08</code>. Windows loads the relevant storage drivers,
+  discovers the disk and its volumes, and may assign a drive letter if a
+  supported volume can be mounted.
 </p>
-
-<h4>2.3 HID vs. Mass Storage</h4>
-
-<table>
-  <tr>
-    <th>Feature</th>
-    <th>HID</th>
-    <th>Mass Storage</th>
-  </tr>
-  <tr>
-    <td>Main Purpose</td>
-    <td>Input</td>
-    <td>Data storage</td>
-  </tr>
-  <tr>
-    <td>Typical Device</td>
-    <td>Keyboard</td>
-    <td>Flash drive</td>
-  </tr>
-  <tr>
-    <td>USB Class Code</td>
-    <td><code>0x03</code></td>
-    <td><code>0x08</code></td>
-  </tr>
-  <tr>
-    <td>Windows Subsystem</td>
-    <td>HID / Input</td>
-    <td>Storage</td>
-  </tr>
-  <tr>
-    <td>Drive Letter</td>
-    <td>No</td>
-    <td>Usually, if a volume is mounted</td>
-  </tr>
-  <tr>
-    <td>Security Concern</td>
-    <td>Unauthorized input</td>
-    <td>Malicious files and device-level attacks</td>
-  </tr>
-</table>
-
+<h4>Network Interfaces</h4>
 <p>
-  A device can also expose both classes simultaneously. Such a device is
-  known as a <strong>composite USB device</strong>.
+  Some USB devices expose network connectivity. Examples include USB Ethernet
+  adapters and phones providing USB tethering. These functions may use USB
+  networking specifications such as CDC Ethernet or vendor-specific
+  implementations such as RNDIS. Their descriptors and driver support allow
+  the operating system to create a network interface.
 </p>
-
-<h4>2.4 Composite USB Devices</h4>
-
+<h4>Composite USB Devices</h4>
 <p>
-  A composite USB device is a single physical device that exposes multiple
-  USB interfaces through one connection.
+  A composite device is one physical USB device that exposes multiple
+  interfaces. For example, a single device may provide both HID input and
+  Mass Storage. Windows can create separate device entries for those
+  interfaces even though they belong to one physical device.
 </p>
-
-<p>For example, one device may expose:</p>
-
-<ul>
-  <li>A HID interface that behaves like a keyboard.</li>
-  <li>A Mass Storage interface that provides access to files.</li>
-</ul>
-
 <p>
-  Windows can enumerate these interfaces separately, even though they belong
-  to the same physical USB device.
+  This matters during an investigation: several Windows device entries do
+  not automatically mean that several physical USB devices were connected.
+  Investigators must correlate parent devices, interface identifiers,
+  instance paths, and connection records.
 </p>
-
-<p>
-  This distinction is particularly important when investigating CASE-001:
-  multiple device entries do not necessarily represent multiple physical
-  devices.
-</p>
-
 <hr>
-
-<h3>3. How Does a USB Device Identify Itself?</h3>
-
+<h3>2. What Is Inside a USB Peripheral?</h3>
 <p>
-  When a USB device is connected, the operating system communicates with it
-  and retrieves information describing its identity and capabilities.
-  This process is known as <strong>USB enumeration</strong>.
+  A USB peripheral is not simply a connector attached to a collection of
+  memory chips. It contains electronic components that control the device
+  and manage communication with the host.
 </p>
-
 <p>
-  During enumeration, the host requests information from the device through
-  standard USB control transfers. The device responds with descriptors that
-  describe its configuration and functionality.
+  Depending on the device, this may include a microcontroller, a dedicated
+  USB device controller, a storage controller, flash memory, and supporting
+  circuitry. Some components may be integrated into one chip.
 </p>
-
-<h4>3.1 Device Controllers and Firmware</h4>
-
-<p>
-  A USB peripheral contains electronic components responsible for controlling
-  its operation and communicating with the host. Depending on the device,
-  this may involve a dedicated USB controller, a microcontroller with
-  integrated USB functionality, or a more complex controller architecture.
-</p>
-
-<p>
-  The device's firmware determines how it responds to USB requests and what
-  information it presents to the host.
-</p>
-
-<p>For example, programmable hardware can be configured to present itself as:</p>
-
 <ul>
-  <li>A USB keyboard.</li>
-  <li>A USB storage device.</li>
-  <li>A network adapter.</li>
-  <li>A composite device exposing multiple interfaces.</li>
+  <li><strong>Microcontroller / device controller:</strong> manages the device's operation and USB communication.</li>
+  <li><strong>Firmware:</strong> controls how the device responds to USB requests and which functions it presents.</li>
+  <li><strong>Flash controller:</strong> manages access to NAND flash in many storage devices.</li>
+  <li><strong>Network controller:</strong> provides the hardware function for a network interface when the device supports one.</li>
 </ul>
-
 <p>
-  The operating system identifies the functionality a device presents through
-  its USB interface, not necessarily what the device physically looks like.
+  The host computer also has a USB controller. The <strong>USB host
+  controller</strong> manages USB communication on the computer side, while
+  the <strong>USB device controller</strong> manages the peripheral's
+  communication on the device side. They are not the same component.
 </p>
-
-<h4>3.2 Host Controller vs. Device Controller</h4>
-
-<p><strong>USB Host Controller</strong></p>
-
+<h4>Firmware Determines What the Device Presents</h4>
 <p>
-  The host controller is part of the computer. It manages communication
-  between the operating system and connected USB devices. Modern computers
-  commonly use the xHCI (Extensible Host Controller Interface) architecture
-  to manage USB communication.
+  During connection, the host requests information from the device. The
+  device responds using USB descriptors and other protocol messages. Its
+  firmware controls those responses, including the functions and identity
+  information it presents.
 </p>
-
-<p><strong>USB Device Controller</strong></p>
-
 <p>
-  The device-side controller manages the peripheral's USB communication.
-  Its firmware and hardware determine how the device responds to the host
-  and which capabilities it exposes.
+  A programmable device can therefore be configured to present itself as
+  a keyboard, a storage device, a network interface, or a combination of
+  functions, provided its hardware and firmware support them.
 </p>
-
-<h4>3.3 The Main USB Identifiers</h4>
-
+<p>
+  This does not mean that the operating system can be made to accept any
+  arbitrary function. The device must communicate using the expected USB
+  protocol, and the host must have a compatible driver or class driver.
+  However, the operating system generally has to process the device's
+  declarations before it can decide how to handle the device.
+</p>
+<hr>
+<h3>3. How the Operating System Recognizes a USB Device</h3>
+<p>
+  When a USB device is connected, the host detects the connection and begins
+  <strong>USB enumeration</strong>. It requests descriptors that describe
+  the device, its configurations, interfaces, and endpoints.
+</p>
+<p>
+  Windows uses the information it receives, together with its Plug and Play
+  database and available driver packages, to identify the device and select
+  an appropriate driver. Depending on the device, identification can involve
+  its Vendor ID (VID), Product ID (PID), class information, compatible IDs,
+  and other properties.
+</p>
+<h4>Important USB Identifiers</h4>
 <table>
   <tr>
     <th>Identifier</th>
@@ -399,166 +211,140 @@ The investigation must distinguish verified findings from assumptions and establ
   </tr>
   <tr>
     <td>VID</td>
-    <td>Vendor ID — identifies the registered USB vendor.</td>
+    <td>Vendor ID, associated with the device vendor.</td>
   </tr>
   <tr>
     <td>PID</td>
-    <td>Product ID — identifies a product assigned by that vendor.</td>
+    <td>Product ID, assigned by the vendor to identify a product.</td>
   </tr>
   <tr>
     <td>Device Class</td>
-    <td>Describes the device's overall class, when specified at device level.</td>
+    <td>Describes the overall device class when specified at device level.</td>
   </tr>
   <tr>
     <td>Interface Class</td>
-    <td>Describes the functionality of an individual interface.</td>
+    <td>Describes the function of an individual interface.</td>
   </tr>
   <tr>
-    <td>Subclass</td>
-    <td>Provides additional classification information.</td>
-  </tr>
-  <tr>
-    <td>Protocol</td>
-    <td>Describes the communication protocol used by an interface.</td>
+    <td>Subclass and Protocol</td>
+    <td>Provide more detail about an interface's function and communication method.</td>
   </tr>
   <tr>
     <td>Serial Number</td>
-    <td>Optional device-specific identification string.</td>
+    <td>An optional device-provided identifier; not every device supplies one.</td>
+  </tr>
+  <tr>
+    <td>Device Instance Path</td>
+    <td>A Windows identifier used to distinguish a device instance.</td>
   </tr>
   <tr>
     <td>MI</td>
-    <td>Windows interface identifier used for individual interfaces of composite devices.</td>
+    <td>A Windows interface identifier commonly seen on individual interfaces of composite devices.</td>
   </tr>
 </table>
-
-<table>
-  <tr>
-    <td width="58%" valign="top">
-      <h4>Vendor ID and Product ID</h4>
-      <p>
-        USB devices commonly identify their manufacturer and product using
-        two hexadecimal identifiers.
-      </p>
-      <pre><code>USB\VID_1234&amp;PID_5678</code></pre>
-      <ul>
-        <li><code>VID_1234</code> — Vendor identifier.</li>
-        <li><code>PID_5678</code> — Product identifier.</li>
-      </ul>
-      <p>
-        These example values are illustrative and do not identify the actual
-        CASE-001 device.
-      </p>
-    </td>
-    <td width="42%" align="center" valign="middle">
-      <img src="assets/PID.PNG"
-           width="100%"
-           alt="Example of USB hardware IDs in Windows Device Manager">
-      <sub>EXAMPLE: WINDOWS HARDWARE IDENTIFICATION</sub>
-    </td>
-  </tr>
-</table>
-
-<table>
-  <tr>
-    <td width="58%" valign="top">
-      <h4>HID Device Identification</h4>
-      <p>
-        Human Interface Devices (HID) include keyboards, mice, and other
-        peripherals that communicate user input to the operating system.
-      </p>
-      <p>
-        USB HID interfaces are identified by their interface class code:
-      </p>
-      <pre><code>bInterfaceClass: 0x03</code></pre>
-      <ul>
-        <li><code>0x03</code> — HID interface class.</li>
-        <li><code>VID</code> — Vendor identifier.</li>
-        <li><code>PID</code> — Product identifier.</li>
-      </ul>
-      <p>
-        Investigators can examine USB descriptors and device properties
-        to determine whether a connected device exposes HID functionality.
-      </p>
-    </td>
-    <td width="42%" align="center" valign="middle">
-      <img src="assets/MI.PNG"
-           width="100%"
-           alt="Example of a USB HID keyboard hardware identification">
-      <sub>EXAMPLE: USB HID DEVICE IDENTIFICATION</sub>
-    </td>
-  </tr>
-</table>
-
-<h4>3.4 Device Instance Paths</h4>
-
-<p>
-  Windows assigns device instance paths to distinguish individual device
-  instances.
-</p>
-
-<pre><code>USB\VID_1234&amp;PID_5678\ABCDEF123456</code></pre>
-
-<p>This identifier can contain:</p>
-
+<h4>Example: Vendor and Product IDs</h4>
+<pre><code>USB\VID_1234&amp;PID_5678</code></pre>
 <ul>
-  <li>The device enumerator.</li>
-  <li>Vendor and product identifiers.</li>
-  <li>An instance-specific identifier.</li>
+  <li><code>VID_1234</code> — illustrative Vendor ID.</li>
+  <li><code>PID_5678</code> — illustrative Product ID.</li>
 </ul>
-
 <p>
-  Forensic investigators can use instance paths to correlate device entries
-  across Windows artifacts.
+  These example values are placeholders and do not identify the actual
+  CASE-001 device.
 </p>
-
-<h4>3.5 USB Descriptors</h4>
-
+<h4>Example: Interface Identification</h4>
+<pre><code>USB\VID_1234&amp;PID_5678&amp;MI_00
+USB\VID_1234&amp;PID_5678&amp;MI_01</code></pre>
 <p>
-  USB descriptors provide technical information about a device and its
-  interfaces.
+  Windows may use an <code>MI_XX</code> suffix to distinguish interface
+  device nodes belonging to a composite device. The number identifies an
+  interface; it does not, by itself, tell the investigator whether that
+  interface is HID or Mass Storage. The USB interface descriptors must be
+  examined to determine its function.
 </p>
-
+<h4>Can a USB Device Misrepresent Itself?</h4>
+<p>
+  USB identity information is not a security certificate. A programmable
+  device can present chosen product strings, identifiers, or interface
+  descriptions, subject to the capabilities of its controller and firmware.
+  Some identifiers can be copied or spoofed by another device.
+</p>
+<p>
+  For example, a device that looks like a flash drive may expose a keyboard
+  interface. The operating system responds to the interfaces it enumerates,
+  not to the shape or label printed on the plastic enclosure.
+</p>
+<p>
+  This is why VID/PID information is useful for identification and
+  correlation, but should not be treated as proof that a device is genuine
+  or trustworthy.
+</p>
+<hr>
+<h3>4. The Attack Tool: USB Rubber Ducky</h3>
+<p>
+  The USB Rubber Ducky is a well-known programmable USB device designed to
+  present itself as a HID keyboard. Instead of behaving like an ordinary
+  storage device, it can send preprogrammed keystrokes to a connected
+  computer.
+</p>
+<p>
+  The security issue is not that a keyboard is inherently malicious. The
+  problem is that a computer normally accepts keyboard input as a legitimate
+  way for a user to interact with it. A programmable HID device can automate
+  that input at a speed and consistency that would be difficult for a person
+  to reproduce manually.
+</p>
+<p>
+  Depending on the logged-in user's permissions and the actions accepted by
+  the operating system, keyboard input may open applications, enter
+  commands, or interact with files and settings. HID injection does not
+  automatically grant administrator privileges; the permissions of the
+  account and any security controls still matter.
+</p>
 <table>
   <tr>
-    <th>Descriptor</th>
-    <th>Information Provided</th>
-  </tr>
-  <tr>
-    <td>Device Descriptor</td>
-    <td>Vendor ID, Product ID, USB version and device-level information.</td>
-  </tr>
-  <tr>
-    <td>Configuration Descriptor</td>
-    <td>Available configurations and their interfaces.</td>
-  </tr>
-  <tr>
-    <td>Interface Descriptor</td>
-    <td>Interface class, subclass and protocol.</td>
-  </tr>
-  <tr>
-    <td>Endpoint Descriptor</td>
-    <td>Communication endpoints and transfer characteristics.</td>
-  </tr>
-  <tr>
-    <td>String Descriptor</td>
-    <td>Optional manufacturer, product and serial-number strings.</td>
+    <td width="62%" valign="top">
+      <strong>Why it matters to this investigation</strong>
+      <p>
+        CASE-001 examines a suspected USB device whose apparent purpose may
+        not describe every function it exposes. The investigation will
+        determine whether Windows recognized a HID interface, what activity
+        followed, and whether that activity can be linked to processes,
+        files, configuration changes, or network communication.
+      </p>
+    </td>
+    <td width="38%" align="center" valign="middle">
+      <img src="assets/rubber_ducky.png" width="100%" alt="USB Rubber Ducky device">
+      <sub>PROGRAMMABLE HID DEVICE</sub>
+    </td>
   </tr>
 </table>
-
-<p>
-  The Interface Descriptor is particularly important when distinguishing
-  HID from Mass Storage.
-</p>
-
-<p>
-  <strong>Important:</strong> VID, PID, and descriptors are identification
-  information, not security credentials. Programmable or modified devices
-  can present misleading information. They help investigators identify
-  devices, but they do not establish trust.
-</p>
-
 <hr>
-
+<h3>5. A Different Kind of Deception: Fake Storage Capacity</h3>
+<p>
+  Not every USB deception involves keyboard input. Some counterfeit flash
+  drives and memory cards use modified controller firmware to report a
+  storage capacity that is larger than the physical flash memory actually
+  available.
+</p>
+<p>
+  For example, a card may report a capacity of <strong>64 GB</strong> to the
+  operating system even though it contains only <strong>8 GB</strong> of
+  usable flash memory. The computer may display the advertised capacity,
+  but data written beyond the real physical capacity may overwrite earlier
+  data or become corrupted.
+</p>
+<p>
+  The operating system relies on the capacity information reported by the
+  storage device. A displayed capacity is therefore not, by itself, proof
+  that the physical storage can safely hold that amount of data.
+</p>
+<p>
+  This example demonstrates a broader lesson: the host often has to rely on
+  information supplied by the connected device. Device-reported information
+  should be validated when authenticity and reliability matter.
+</p>
+<hr>
 <h3>4. The Evolution of USB Interfaces</h3>
 
 <p>
@@ -734,286 +520,328 @@ The investigation must distinguish verified findings from assumptions and establ
 
 <hr>
 
-<h3>5. The Evolution of USB Security</h3>
-
+<h3>5.1 Plug and Play: Why USB Devices Are Recognized Automatically</h3>
 <p>
-  For many years, USB was primarily viewed as a convenient way to connect
-  peripherals and transfer files. Security concerns existed, but removable
-  media was often treated as an ordinary peripheral rather than a potential
-  attack surface.
+  Plug and Play (PnP) is a broader hardware and operating-system approach,
+  not a feature invented by USB. It was developed as an industry effort to
+  reduce manual hardware configuration. Microsoft provided major Plug and
+  Play support in Windows 95, while USB was designed to support hot-plugging
+  and standardized device discovery.
 </p>
-
 <p>
-  As programmable microcontrollers became cheaper and more accessible,
-  researchers demonstrated that USB hardware could present unexpected
-  identities and capabilities.
+  When a USB device is connected, the host detects it, enumerates it, reads
+  its descriptors, and passes the resulting device information into the
+  operating system's Plug and Play system. Windows then attempts to match
+  the device with an appropriate driver.
 </p>
-
+<p>
+  This is why many peripherals work shortly after being connected without
+  the user manually configuring hardware resources. The convenience comes
+  from a coordinated process involving the USB standard, device firmware,
+  host controller, operating system, and drivers.
+</p>
+<p>
+  Automatic recognition is not the same as a security approval. Plug and
+  Play is designed to identify and configure hardware; it does not prove
+  that the device is safe.
+</p>
+<hr>
+<h3>6. How USB Became a Security Concern</h3>
+<p>
+  As USB became common, it also became an attractive attack surface. The
+  risks expanded beyond infected files on removable storage. Research
+  demonstrated that a device could impersonate another peripheral, exploit
+  weaknesses in device handling, or target the host during the process of
+  initialization.
+</p>
+<h4>6.1 BadUSB and Device Impersonation</h4>
+<p>
+  BadUSB research showed that programmable USB firmware could be altered
+  to make a device present unexpected functions. Depending on its hardware,
+  a compromised device might expose itself as a keyboard, network interface,
+  or another peripheral rather than behaving as the user expects.
+</p>
+<p>
+  This highlighted a limitation of relying only on file scanning: a device
+  may expose a non-storage interface, and some risks occur before a user
+  opens a file.
+</p>
+<h4>6.2 USB2Shell — A Vulnerability During Device Initialization</h4>
+<p>
+  USB2Shell (CVE-2026-98232) is a Linux kernel vulnerability involving the
+  SCSI storage-device probing process. A specially crafted USB storage
+  device could provide malformed information that reached vulnerable
+  kernel code during automatic device scanning.
+</p>
+<p>
+  The important point is that the vulnerable processing could occur during
+  device initialization, before a user opened a file or mounted a filesystem.
+  The issue was in how the kernel handled device-provided length information,
+  not in a malicious document or executable stored on the drive.
+</p>
+<p>
+  The vulnerability was fixed in the Linux kernel. It demonstrates why
+  operating-system updates and careful handling of untrusted hardware matter:
+  the device-to-host communication itself can be an attack surface.
+</p>
+<h4>6.3 PlayStation 3 USB Exploit — PSJailbreak</h4>
+<p>
+  In 2010, the PSJailbreak USB dongle demonstrated that malformed USB
+  descriptors could be used against a weakness in the PlayStation 3's USB
+  device-handling code. The dongle presented itself as a USB hub and used
+  a carefully arranged sequence of device information to trigger a
+  heap-based memory corruption vulnerability.
+</p>
+<p>
+  The vulnerability allowed code to execute with kernel-level privileges
+  on affected consoles. Developers reverse-engineered the device and
+  released PSGroove, an open-source reimplementation that helped explain
+  the technique. Sony addressed the vulnerability in later system
+  software, including firmware version 3.42.
+</p>
+<p>
+  The significance is that USB descriptors, which are normally used to
+  describe a device, were part of the input processed by privileged system
+  code. A flaw in that parsing process could therefore have consequences
+  beyond the USB device itself.
+</p>
+<p>
+  Kernel-level code execution can enable highly privileged inspection and
+  debugging. However, the initial USB vulnerability should not be confused
+  with a universal ability to dump all system RAM: memory acquisition
+  depends on the additional code, privileges, and tools available after
+  access is obtained.
+</p>
+<hr>
+<h3>7. What Modern USB Security Tries to Control</h3>
+<p>
+  Modern security controls address different stages of the connection and
+  use of a USB device. No single antivirus scan can prevent every type of
+  USB-related threat.
+</p>
+<ul>
+  <li><strong>Device control:</strong> allow, block, or restrict devices based on policy and identity information.</li>
+  <li><strong>Removable-media scanning:</strong> inspect accessible files for known or suspicious content.</li>
+  <li><strong>Endpoint monitoring:</strong> record device connections, process activity, file operations, and other system events.</li>
+  <li><strong>Application control:</strong> restrict which programs may run, regardless of where a file came from.</li>
+  <li><strong>Isolation and controlled transfer:</strong> inspect untrusted media in a separate environment before transferring approved files.</li>
+  <li><strong>Operating-system updates:</strong> correct vulnerabilities in USB, storage, and device-driver code.</li>
+</ul>
+<p>
+  A drive letter is not a security badge. Windows assigns a drive letter as
+  part of its volume-management and mounting process. It does not prove that
+  the device or its contents passed a security inspection. Likewise,
+  blocking a storage volume does not necessarily prevent every other USB
+  interface from being enumerated.
+</p>
+<hr>
+<h2>THE CASE INVESTIGATION</h2>
+<p>
+  The technical background above explains why a suspicious USB device must
+  be examined as both a physical peripheral and a source of operating-system
+  activity. The investigation now moves from general concepts to evidence
+  collected from the controlled incident environment.
+</p>
+<h3>8. Investigation Roadmap</h3>
+<p>
+  The investigation will follow the timeline of the incident. Each conclusion
+  must be supported by one or more artifacts, and uncertain findings must
+  remain clearly labelled as hypotheses.
+</p>
 <table>
   <tr>
-    <td width="62%" valign="top">
-      <h4>USB Rubber Ducky</h4>
-      <p>
-        The USB Rubber Ducky is a well-known example of a programmable USB
-        device that presents itself as a HID keyboard rather than behaving
-        like an ordinary storage device.
-      </p>
-      <p>
-        It can send preprogrammed keystrokes to a connected computer,
-        demonstrating how a device's physical appearance can be misleading.
-      </p>
-      <p>
-        This introduced a practical security concern: a device that looks
-        like a flash drive may actually expose keyboard functionality.
-      </p>
-    </td>
-    <td width="38%" align="center" valign="middle">
-      <!-- IMAGE PLACEHOLDER: USB Rubber Ducky GIF -->
-      <img src="assets/rubber_ducky.png"
-           width="100%"
-           alt="USB Rubber Ducky device">
-      <sub>USB RUBBER DUCKY</sub>
-    </td>
+    <th>Stage</th>
+    <th>Question</th>
+    <th>Evidence to examine</th>
+  </tr>
+  <tr>
+    <td><strong>01 — Device Connection</strong></td>
+    <td>When was the USB device connected, and how did Windows identify it?</td>
+    <td>SetupAPI logs, USB registry keys, Plug and Play events, device instance paths.</td>
+  </tr>
+  <tr>
+    <td><strong>02 — Interface Identification</strong></td>
+    <td>Which interfaces did the device expose?</td>
+    <td>USB descriptors, VID/PID, interface class, Device Manager records, USB tree information.</td>
+  </tr>
+  <tr>
+    <td><strong>03 — Process Execution</strong></td>
+    <td>What ran after the connection, and what launched it?</td>
+    <td>Process-creation logs, Prefetch, Amcache, BAM, UserAssist, PowerShell logs, available memory evidence.</td>
+  </tr>
+  <tr>
+    <td><strong>04 — Code and Command Analysis</strong></td>
+    <td>What did the executed commands or scripts attempt to do?</td>
+    <td>Recovered scripts, command history where available, process relationships, file hashes, execution traces.</td>
+  </tr>
+  <tr>
+    <td><strong>05 — File Activity</strong></td>
+    <td>Which files were accessed, created, staged, changed, or deleted?</td>
+    <td>$MFT, USN Journal, LNK files, Jump Lists, Recycle Bin, file-system timestamps.</td>
+  </tr>
+  <tr>
+    <td><strong>06 — Persistence</strong></td>
+    <td>Did the activity attempt to survive a restart or user logoff?</td>
+    <td>Run keys, Startup folders, scheduled tasks, services, and other relevant configuration artifacts.</td>
+  </tr>
+  <tr>
+    <td><strong>07 — Network Activity</strong></td>
+    <td>Did the workstation communicate with another system?</td>
+    <td>Packet captures, DNS records, firewall logs, Sysmon network events, SRUM, and relevant application logs.</td>
+  </tr>
+  <tr>
+    <td><strong>08 — Findings and Evidence Submission</strong></td>
+    <td>Can the findings be documented and independently reviewed?</td>
+    <td>Evidence register, original files, screenshots, hashes, acquisition notes, and investigator conclusions.</td>
   </tr>
 </table>
-
-<h4>BadUSB</h4>
-
+<h3>9. Establishing When the USB Was Connected</h3>
 <p>
-  BadUSB research demonstrated that programmable USB device firmware could
-  be modified to impersonate different types of peripherals.
+  The first technical question is when the device appeared on the workstation.
+  We will correlate several Windows artifacts rather than rely on one timestamp.
 </p>
-
+<ul>
+  <li><strong>SetupAPI device installation log:</strong> <code>C:\Windows\INF\setupapi.dev.log</code> can record device installation and driver-selection activity.</li>
+  <li><strong>USB registry records:</strong> keys under <code>HKLM\SYSTEM\CurrentControlSet\Enum\USB</code> and <code>USBSTOR</code> can retain device and instance information.</li>
+  <li><strong>Mounted volume records:</strong> locations such as <code>MountedDevices</code> and user-specific <code>MountPoints2</code> can help correlate storage devices and volumes.</li>
+  <li><strong>Windows event logs:</strong> Kernel-PnP, DriverFrameworks, DeviceSetupManager, and related logs may record connection, configuration, or driver events depending on logging configuration and Windows version.</li>
+</ul>
 <p>
-  A compromised device could potentially present itself as a keyboard,
-  network adapter, or another USB device class, depending on its hardware
-  and firmware capabilities.
+  We will compare device identifiers, serial numbers where present, volume
+  information, and timestamps. A registry entry may show that a device was
+  known to the system, but it does not always prove the exact time of every
+  connection.
 </p>
-
-<h4>USB2Shell</h4>
-
+<h3>10. Finding and Understanding Executed Code</h3>
 <p>
-  USB2Shell (CVE-2026-98232) demonstrated another category of risk. Rather
-  than relying on keyboard injection or malicious files, this vulnerability
-  involved the Linux kernel's SCSI storage-device probing code.
+  Once the connection timeline is established, we will examine what happened
+  next. The goal is to identify the process, its parent process, the account
+  context, the commands or scripts involved, and the actions they attempted.
 </p>
-
 <p>
-  A specially crafted USB storage device could exploit insufficient
-  validation of device-provided data during automatic device scanning.
+  Potential evidence includes Windows Security process-creation events
+  (if auditing was enabled), Sysmon process events (if Sysmon was installed
+  and configured), Prefetch, Amcache, BAM, UserAssist, and PowerShell
+  Operational logs. PowerShell script-block logging may provide additional
+  detail when it was enabled before the incident.
 </p>
-
 <p>
-  The important lesson is that a USB device can expose the host to risk
-  during communication and device initialization itself, before a user
-  opens a file or a storage volume is mounted.
+  Command Prompt does not automatically preserve a complete command history
+  in a central forensic log. PowerShell may retain PSReadLine history for a
+  user, but that history is not a complete record of every command executed.
+  We will not assume that a missing history file means no commands ran.
 </p>
-
 <p>
-  These developments changed how security professionals approach removable
-  hardware. USB security is no longer just a question of whether a file
-  contains malware. The device's identity, firmware, descriptors, interfaces,
-  and communication behavior can all matter.
+  Recovered scripts and command lines will be examined as evidence, not
+  executed on the investigator's workstation. We will map their behavior:
+  what processes they start, what files they reference, what locations they
+  change, and whether they attempt network communication.
 </p>
-
+<h3>11. Tracing File Operations and Deletion</h3>
+<p>
+  After understanding the code, we will follow the files it interacted with.
+  The analysis will look for files created, copied, renamed, archived,
+  modified, or deleted.
+</p>
+<ul>
+  <li><strong>$MFT:</strong> file-system metadata that can help identify file records and timestamp information.</li>
+  <li><strong>USN Change Journal:</strong> records file-system change activity when the journal is available and relevant records remain.</li>
+  <li><strong>Prefetch and Amcache:</strong> may help establish program execution and related file information.</li>
+  <li><strong>LNK files and Jump Lists:</strong> can provide evidence of user interaction with files and locations.</li>
+  <li><strong>Recycle Bin and unallocated space:</strong> may contain recoverable traces of deleted material, depending on what has been overwritten.</li>
+</ul>
+<p>
+  File timestamps and isolated artifacts can be misleading. We will correlate
+  multiple records and distinguish evidence of access from evidence of
+  execution, copying, or successful data transfer.
+</p>
+<h3>12. Checking for Persistence</h3>
+<p>
+  We will determine whether the activity attempted to remain on the workstation
+  after a restart or user logoff. Areas of interest include Registry
+  <code>Run</code> and <code>RunOnce</code> entries, Startup folders,
+  scheduled tasks, services, and other Windows mechanisms supported by
+  the evidence.
+</p>
+<p>
+  Finding an entry does not automatically prove it was malicious or
+  successfully executed. We will record its path, creation or modification
+  context, referenced file, associated account, and any supporting execution
+  evidence.
+</p>
+<h3>13. Examining Network Activity</h3>
+<p>
+  If the simulated activity attempts to communicate with another system,
+  we will determine the destination, protocol, timing, and observable data.
+  The lab will use an isolated network and controlled endpoints so that
+  traffic remains inside the training environment.
+</p>
+<p>
+  Evidence may include packet captures, DNS activity, Windows Firewall
+  logs, Sysmon network-connection events when configured, SRUM records,
+  and application logs. A connection attempt does not by itself prove that
+  data was successfully transferred.
+</p>
+<h3>14. Memory Evidence</h3>
+<p>
+  A memory image can help identify running processes, loaded modules,
+  network connections, command content, and other volatile information.
+  However, RAM is volatile: a memory dump must be acquired while the
+  relevant system state is still available. A disk image acquired after
+  shutdown cannot recreate the complete contents of physical memory.
+</p>
+<p>
+  If the lab scenario includes a memory acquisition, we will document when
+  it was captured, which tool was used, and how its integrity was verified.
+  Memory analysis will complement, not replace, disk and event-log analysis.
+</p>
 <hr>
-
-<h3>6. Modern USB Security and Device Control</h3>
-
+<h2>THE FORENSIC EVIDENCE SUBMISSION PORTAL</h2>
 <p>
-  Modern endpoint protection uses several layers of controls to reduce the
-  risks associated with removable devices.
+  The final stage will be a small evidence-submission website for the
+  investigator. It will provide a structured way to register findings and
+  attach supporting material throughout the investigation.
 </p>
-
 <p>
-  It is important to understand that antivirus products do not all use the
-  same process. Not every connected USB device is automatically placed
-  inside a sandbox, and not every device is released after a behavioral scan.
+  Each evidence record will include an evidence ID, description, evidence
+  category, source system, collection date and time, collector, acquisition
+  method, SHA-256 hash where applicable, and investigator notes.
 </p>
-
-<h4>6.1 Device Identification and Policy Enforcement</h4>
-
 <p>
-  When a device is connected, the operating system enumerates it and
-  retrieves its descriptors.
+  The portal will support screenshots and relevant exported artifacts.
+  Original forensic images and large raw dumps will remain preserved as
+  original evidence files; the portal can store their metadata, hashes,
+  and controlled references rather than treating a browser upload as a
+  substitute for proper forensic acquisition.
 </p>
-
 <p>
-  Endpoint security products and operating-system device-control policies
-  can use information such as:
+  The portal is an evidence register and reporting interface. It will not
+  silently modify original evidence, and it will distinguish original
+  evidence from working copies, screenshots, and derived analysis results.
+  We will also document transfers and access so that the evidence history
+  can be reviewed.
 </p>
-
-<ul>
-  <li>Vendor ID and Product ID.</li>
-  <li>Device instance ID.</li>
-  <li>Device interface and setup class.</li>
-  <li>Serial number, when available.</li>
-  <li>Device type and supported capabilities.</li>
-</ul>
-
-<p>Based on organizational policy, a device may be:</p>
-
-<ul>
-  <li>Allowed.</li>
-  <li>Blocked.</li>
-  <li>Restricted to read-only access.</li>
-  <li>Allowed only for approved users or device groups.</li>
-  <li>Logged for security monitoring.</li>
-</ul>
-
-<h4>6.2 Storage Scanning and File Inspection</h4>
-
+<h3>15. Final Investigative Objective</h3>
 <p>
-  When a storage device is allowed to initialize and its filesystem becomes
-  accessible, endpoint protection can inspect its contents.
+  By the end of TRACE, the investigator should be able to reconstruct the
+  incident as a supported timeline: when the device was connected, how
+  Windows identified it, what processes ran, what files and system settings
+  were affected, whether network communication occurred, and what evidence
+  supports each conclusion.
 </p>
-
-<p>This may involve:</p>
-
-<ul>
-  <li>Signature-based malware detection.</li>
-  <li>Heuristic analysis.</li>
-  <li>Static file inspection.</li>
-  <li>Reputation checks.</li>
-  <li>Cloud-assisted analysis.</li>
-  <li>Behavioral analysis of suspicious files in an isolated environment.</li>
-</ul>
-
 <p>
-  Some enterprise solutions also use removable-media scanning or controlled
-  access policies to prevent files from being read or executed until
-  security checks have been completed.
+  The final report will separate verified facts, reasonable interpretations,
+  and unresolved questions. The objective is not to assume what happened
+  because a USB device was present, but to follow the evidence and establish
+  what can actually be demonstrated.
 </p>
-
-<h4>6.3 Sandboxing and Behavioral Analysis</h4>
-
-<p>
-  Sandboxing is used to isolate suspicious files or processes from the main
-  operating environment.
-</p>
-
-<p>
-  For example, a suspicious executable found on removable storage may be
-  analyzed in a controlled virtual environment to observe its behavior.
-</p>
-
-<p>The analysis may look for:</p>
-
-<ul>
-  <li>Unexpected process creation.</li>
-  <li>Attempts to modify system configuration.</li>
-  <li>Suspicious file operations.</li>
-  <li>Network communication.</li>
-  <li>Attempts to establish persistence.</li>
-  <li>Other indicators associated with malicious activity.</li>
-</ul>
-
-<p>
-  The results can be compared with known malware signatures, behavioral
-  rules, and threat intelligence.
-</p>
-
-<p>
-  However, file sandboxing and USB-device isolation are not the same thing.
-  An ordinary file-analysis sandbox does not necessarily isolate the USB
-  controller, HID interface, or low-level communication between the device
-  and the operating system.
-</p>
-
-<h4>6.4 USB Isolation and Controlled Media Transfer</h4>
-
-<p>
-  More specialized security solutions can place an intermediary between
-  an untrusted USB device and a protected workstation.
-</p>
-
-<p>
-  This may be implemented through dedicated hardware, a controlled transfer
-  station, or a device-isolation platform.
-</p>
-
-<p>A simplified workflow looks like this:</p>
-
-<ol>
-  <li>An untrusted USB device is connected to the inspection system.</li>
-  <li>The system examines its identity, interfaces, and available storage.</li>
-  <li>Files are extracted into a controlled environment.</li>
-  <li>The extracted content is scanned and, where supported, sanitized.</li>
-  <li>Only approved content is transferred to the protected workstation.</li>
-</ol>
-
-<p>
-  In stronger isolation designs, the original device is never directly
-  exposed to the protected workstation. Instead, the workstation receives
-  a newly presented, controlled storage device containing approved files.
-</p>
-
-<h4>6.5 Why a Drive Letter Does Not Mean a Device Is Safe</h4>
-
-<p>
-  On Windows, assigning a drive letter is part of the storage and
-  volume-management process.
-</p>
-
-<p>
-  The operating system must recognize the storage device, discover an
-  accessible volume, and mount a supported filesystem before a drive letter
-  can normally be assigned.
-</p>
-
-<p>
-  An antivirus product may block access to a device or restrict its files
-  through policy, but the existence of a drive letter is not proof that
-  the device has passed a security inspection.
-</p>
-
-<p>
-  Likewise, preventing a storage device from mounting does not necessarily
-  prevent its USB interface from communicating with the host.
-</p>
-
-<p>
-  This is especially important for HID devices and vulnerabilities that
-  occur during early device enumeration or driver processing.
-</p>
-
 <hr>
-
-<h3>7. The Security Lesson</h3>
-
-<p>
-  USB security requires more than scanning files after a storage device
-  has been connected.
-</p>
-
-<p>
-  A complete defensive strategy considers the entire process:
-</p>
-
-<p align="center">
-  <strong>
-    Physical Connection &rarr; USB Enumeration &rarr; Device Identification
-    &rarr; Driver Initialization &rarr; Interface Access
-    &rarr; Storage Mounting or Input Processing
-    &rarr; File Inspection and Monitoring
-  </strong>
-</p>
-
-<p>
-  Security controls must account for the risks at each stage.
-</p>
-
-<p>
-  This is why USB device control, hardware allow-listing, operating-system
-  updates, endpoint monitoring, removable-media scanning, and physical
-  port restrictions are all relevant.
-</p>
-
-<p>
-  For CASE-001, these concepts provide the technical foundation for examining
-  how an unidentified USB device was recognized by Windows, which interfaces
-  it exposed, and whether its behavior was consistent with its apparent
-  identity.
-</p>
-
-<hr>
+<h2>REFERENCES</h2>
+<ul>
+  <li><a href="https://usb.org/documents">USB-IF specifications and documents</a></li>
+  <li><a href="https://learn.microsoft.com/en-us/windows-hardware/drivers/install/overview-of-device-and-driver-installation">Microsoft: Device and driver installation overview</a></li>
+  <li><a href="https://learn.microsoft.com/en-us/windows-hardware/drivers/usbcon/usb-device-descriptors">Microsoft: USB device descriptors</a></li>
+  <li><a href="https://usb2shell.com/">USB2Shell — CVE-2026-98232 research and references</a></li>
+  <li><a href="https://www.psdevwiki.com/ps3/PSJailbreak_Exploit_Payload_Reverse_Engineering">PSJailbreak exploit payload reverse engineering</a></li>
+  <li><a href="https://github.com/psgroove/psgroove">PSGroove source repository</a></li>
+</ul>
