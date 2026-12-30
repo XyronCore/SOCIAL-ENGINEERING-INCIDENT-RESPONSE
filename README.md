@@ -59,51 +59,6 @@
 <hr>
 
 
-## 📁 CASE INFORMATION
-
-### CASE-001 — THE FOUND DEVICE
-
-| Case Attribute | Information |
-|---|---|
-| **CASE REFERENCE** | CASE-001 |
-| **CASE TITLE** | THE FOUND DEVICE |
-| **ORGANIZATION** | Northbridge Business Solutions |
-| **INCIDENT TYPE** | Suspected Physical-to-Digital Intrusion |
-| **INITIAL ACCESS VECTOR** | Unidentified USB Device |
-| **SUSPECTED DEVICE TYPE** | Composite USB (HID + Mass Storage) |
-| **AFFECTED ASSET** | Employee Workstation |
-| **INVOLVED PERSONNEL** | Daniel Reed — Administrative Department |
-| **INVESTIGATION SCOPE** | Endpoint and Network Forensics |
-| **CASE STATUS** | Under Investigation |
-| **CASE ENVIRONMENT** | Controlled Forensic Simulation |
-
-### INCIDENT BACKGROUND
-
-Northbridge Business Solutions is a medium-sized business consulting company. The incident involves an employee workstation assigned to Daniel Reed, an employee in the administrative department.
-
-The incident was reported after Daniel connected an unidentified USB device to his workstation. He had been informed that the device contained business-related documents required for an upcoming meeting.
-
-Following the connection, unusual system activity was identified, prompting the IT department to isolate the workstation and initiate an investigation.
-
-### INCIDENT OVERVIEW
-
-An employee connects an unidentified USB device to a company workstation. What follows is a simulated security incident involving unauthorized activity, suspicious file operations, and potential data exposure.
-
-### INVESTIGATIVE OBJECTIVES
-
-The investigation aims to establish:
-
-- How the unidentified USB device interacted with the workstation.
-- Whether unauthorized commands or processes were executed.
-- What system information and files were accessed.
-- Whether information was staged or transferred externally.
-- Whether files or system configurations were modified.
-- Whether persistence mechanisms were introduced.
-- What impact the incident had on the affected workstation.
-
-The investigation must distinguish verified findings from assumptions and establish conclusions through corroborating digital evidence.
-
----
 
 
 
