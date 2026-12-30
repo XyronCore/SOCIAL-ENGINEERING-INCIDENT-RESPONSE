@@ -58,13 +58,7 @@
 
 <hr>
 
-
-
-
-
-<hr>
-
-<h2>USB TECHNOLOGY &amp; THE EVOLUTION OF USB SECURITY</h2>
+<h2 align="center">USB TECHNOLOGY &amp; THE EVOLUTION OF USB SECURITY</h2>
 
 <h3>1. What Is USB?</h3>
 
