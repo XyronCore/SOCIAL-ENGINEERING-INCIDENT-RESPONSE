@@ -64,7 +64,7 @@
 
 <p>
   Before We Dig Into the Investigation Part We need to understand Exactly What USB is &amp; The Attack Surface And Finally
-  The Attack tool used in the Example
+  The Attack tool used in the Example,
   USB stands for <strong>Universal Serial Bus</strong>. It is an industry-standard
   communication interface developed to provide a common way for computers and
   electronic devices to exchange data and receive power.
@@ -296,17 +296,27 @@
 
 <h4>3.1 Device Controllers and Firmware</h4>
 
-<p>
-  A USB peripheral contains electronic components responsible for controlling
-  its operation and communicating with the host. Depending on the device,
-  this may involve a dedicated USB controller, a microcontroller with
-  integrated USB functionality, or a more complex controller architecture.
-</p>
-
-<p>
-  The device's firmware determines how it responds to USB requests and what
-  information it presents to the host.
-</p>
+<table>
+  <tr>
+    <td width="60%" valign="top">
+      <p>
+        A USB peripheral contains electronic components responsible for
+        controlling its operation and communicating with the host. Depending
+        on the device, this may involve a dedicated USB controller, a
+        microcontroller with integrated USB functionality, or a more
+        complex controller architecture.
+      </p>
+      <p>
+        The device's firmware determines how it responds to USB requests
+        and what information it presents to the host.
+      </p>
+    </td>
+    <td width="40%" align="center" valign="middle">
+      <img src="assets/chipset.gif" width="100%" alt="USB controller chipset">
+      <p><sub>USB CONTROLLER / CHIPSET</sub></p>
+    </td>
+  </tr>
+</table>
 
 <p>For example, programmable hardware can be configured to present itself as:</p>
 
@@ -741,6 +751,17 @@
   and firmware capabilities.
 </p>
 
+<h4>SD Cards</h4>
+
+<p>
+  For example, a card may report a capacity of <strong>64 GB</strong> to the
+  operating system even though it contains only <strong>8 GB</strong> of
+  usable flash memory. The computer may display the advertised capacity,
+  but data written beyond the real physical capacity may overwrite earlier
+  data or become corrupted.
+</p>
+
+
 <h4>USB2Shell</h4>
 
 <p>
@@ -765,206 +786,6 @@
   hardware. USB security is no longer just a question of whether a file
   contains malware. The device's identity, firmware, descriptors, interfaces,
   and communication behavior can all matter.
-</p>
-
-<hr>
-
-<h3>6. Modern USB Security and Device Control</h3>
-
-<p>
-  Modern endpoint protection uses several layers of controls to reduce the
-  risks associated with removable devices.
-</p>
-
-<p>
-  It is important to understand that antivirus products do not all use the
-  same process. Not every connected USB device is automatically placed
-  inside a sandbox, and not every device is released after a behavioral scan.
-</p>
-
-<h4>6.1 Device Identification and Policy Enforcement</h4>
-
-<p>
-  When a device is connected, the operating system enumerates it and
-  retrieves its descriptors.
-</p>
-
-<p>
-  Endpoint security products and operating-system device-control policies
-  can use information such as:
-</p>
-
-<ul>
-  <li>Vendor ID and Product ID.</li>
-  <li>Device instance ID.</li>
-  <li>Device interface and setup class.</li>
-  <li>Serial number, when available.</li>
-  <li>Device type and supported capabilities.</li>
-</ul>
-
-<p>Based on organizational policy, a device may be:</p>
-
-<ul>
-  <li>Allowed.</li>
-  <li>Blocked.</li>
-  <li>Restricted to read-only access.</li>
-  <li>Allowed only for approved users or device groups.</li>
-  <li>Logged for security monitoring.</li>
-</ul>
-
-<h4>6.2 Storage Scanning and File Inspection</h4>
-
-<p>
-  When a storage device is allowed to initialize and its filesystem becomes
-  accessible, endpoint protection can inspect its contents.
-</p>
-
-<p>This may involve:</p>
-
-<ul>
-  <li>Signature-based malware detection.</li>
-  <li>Heuristic analysis.</li>
-  <li>Static file inspection.</li>
-  <li>Reputation checks.</li>
-  <li>Cloud-assisted analysis.</li>
-  <li>Behavioral analysis of suspicious files in an isolated environment.</li>
-</ul>
-
-<p>
-  Some enterprise solutions also use removable-media scanning or controlled
-  access policies to prevent files from being read or executed until
-  security checks have been completed.
-</p>
-
-<h4>6.3 Sandboxing and Behavioral Analysis</h4>
-
-<p>
-  Sandboxing is used to isolate suspicious files or processes from the main
-  operating environment.
-</p>
-
-<p>
-  For example, a suspicious executable found on removable storage may be
-  analyzed in a controlled virtual environment to observe its behavior.
-</p>
-
-<p>The analysis may look for:</p>
-
-<ul>
-  <li>Unexpected process creation.</li>
-  <li>Attempts to modify system configuration.</li>
-  <li>Suspicious file operations.</li>
-  <li>Network communication.</li>
-  <li>Attempts to establish persistence.</li>
-  <li>Other indicators associated with malicious activity.</li>
-</ul>
-
-<p>
-  The results can be compared with known malware signatures, behavioral
-  rules, and threat intelligence.
-</p>
-
-<p>
-  However, file sandboxing and USB-device isolation are not the same thing.
-  An ordinary file-analysis sandbox does not necessarily isolate the USB
-  controller, HID interface, or low-level communication between the device
-  and the operating system.
-</p>
-
-<h4>6.4 USB Isolation and Controlled Media Transfer</h4>
-
-<p>
-  More specialized security solutions can place an intermediary between
-  an untrusted USB device and a protected workstation.
-</p>
-
-<p>
-  This may be implemented through dedicated hardware, a controlled transfer
-  station, or a device-isolation platform.
-</p>
-
-<p>A simplified workflow looks like this:</p>
-
-<ol>
-  <li>An untrusted USB device is connected to the inspection system.</li>
-  <li>The system examines its identity, interfaces, and available storage.</li>
-  <li>Files are extracted into a controlled environment.</li>
-  <li>The extracted content is scanned and, where supported, sanitized.</li>
-  <li>Only approved content is transferred to the protected workstation.</li>
-</ol>
-
-<p>
-  In stronger isolation designs, the original device is never directly
-  exposed to the protected workstation. Instead, the workstation receives
-  a newly presented, controlled storage device containing approved files.
-</p>
-
-<h4>6.5 Why a Drive Letter Does Not Mean a Device Is Safe</h4>
-
-<p>
-  On Windows, assigning a drive letter is part of the storage and
-  volume-management process.
-</p>
-
-<p>
-  The operating system must recognize the storage device, discover an
-  accessible volume, and mount a supported filesystem before a drive letter
-  can normally be assigned.
-</p>
-
-<p>
-  An antivirus product may block access to a device or restrict its files
-  through policy, but the existence of a drive letter is not proof that
-  the device has passed a security inspection.
-</p>
-
-<p>
-  Likewise, preventing a storage device from mounting does not necessarily
-  prevent its USB interface from communicating with the host.
-</p>
-
-<p>
-  This is especially important for HID devices and vulnerabilities that
-  occur during early device enumeration or driver processing.
-</p>
-
-<hr>
-
-<h3>7. The Security Lesson</h3>
-
-<p>
-  USB security requires more than scanning files after a storage device
-  has been connected.
-</p>
-
-<p>
-  A complete defensive strategy considers the entire process:
-</p>
-
-<p align="center">
-  <strong>
-    Physical Connection &rarr; USB Enumeration &rarr; Device Identification
-    &rarr; Driver Initialization &rarr; Interface Access
-    &rarr; Storage Mounting or Input Processing
-    &rarr; File Inspection and Monitoring
-  </strong>
-</p>
-
-<p>
-  Security controls must account for the risks at each stage.
-</p>
-
-<p>
-  This is why USB device control, hardware allow-listing, operating-system
-  updates, endpoint monitoring, removable-media scanning, and physical
-  port restrictions are all relevant.
-</p>
-
-<p>
-  For CASE-001, these concepts provide the technical foundation for examining
-  how an unidentified USB device was recognized by Windows, which interfaces
-  it exposed, and whether its behavior was consistent with its apparent
-  identity.
 </p>
 
 <hr>
